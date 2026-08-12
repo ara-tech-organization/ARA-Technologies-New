@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Reveal } from "../ui/Reveal";
+import { accentAt } from "../../lib/accents";
 import "./Industries.css";
 
 export function Industries({ eyebrow, h2, items }) {
@@ -23,6 +24,7 @@ export function Industries({ eyebrow, h2, items }) {
               delay={i * 0.03}
               className={`industries__item ${hovered !== null && hovered !== i ? "is-dim" : ""}`}
               onMouseEnter={() => setHovered(i)}
+              style={{ "--item-accent": accentAt(i) }}
             >
               <span>{item}</span>
             </Reveal>

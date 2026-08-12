@@ -24,7 +24,7 @@
 }
 
 .industries__item:hover {
-  background: var(--gradient-brand);
+  background: var(--item-accent, var(--brand-primary));
 }
 
 .industries__item:hover span {
