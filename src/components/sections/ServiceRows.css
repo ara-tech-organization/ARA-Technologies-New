@@ -1,0 +1,113 @@
+.service-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.6fr) 1.4fr;
+  gap: var(--space-xl);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--item-accent, var(--brand-primary));
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.service-row:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.service-row__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.service-row__index {
+  font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+  font-weight: 700;
+  color: var(--item-accent, var(--c-red-100));
+  opacity: 0.8;
+  line-height: 1;
+}
+
+.service-row__tag {
+  align-self: flex-start;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--item-accent, var(--brand-secondary));
+  border: 1px solid var(--border-soft);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.service-row__body h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--space-sm);
+  max-width: 18ch;
+}
+
+.service-row__body > p {
+  color: var(--text-muted);
+  font-size: var(--fs-lead);
+  max-width: 58ch;
+  margin-bottom: var(--space-md);
+}
+
+.service-row__bullets {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem var(--space-md);
+  margin-bottom: var(--space-md);
+  max-width: 62ch;
+}
+
+.service-row__bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.service-row__bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--item-accent, var(--brand-primary));
+}
+
+.service-row__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.service-row__cta svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.service-row__cta:hover svg {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 800px) {
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+  }
+  .service-row__bullets {
+    grid-template-columns: 1fr;
+  }
+}

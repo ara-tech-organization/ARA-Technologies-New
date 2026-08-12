@@ -1,0 +1,37 @@
+.section-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.section-intro--center {
+  align-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.section-intro__heading {
+  font-size: var(--fs-h2);
+  max-width: 22ch;
+}
+
+.section-intro--center .section-intro__heading {
+  max-width: 26ch;
+}
+
+.section-intro__body {
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+  max-width: 56ch;
+  line-height: var(--lh-normal);
+}
+
+.section--dark .section-intro__body,
+.section--brand .section-intro__body {
+  color: var(--text-muted-on-dark);
+}
+
+.section-intro--sm .section-intro__heading {
+  font-size: var(--fs-h3);
+}

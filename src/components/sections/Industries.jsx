@@ -1,0 +1,34 @@
+import { useState } from "react";
+import { Reveal } from "../ui/Reveal";
+import "./Industries.css";
+
+export function Industries({ eyebrow, h2, items }) {
+  const [hovered, setHovered] = useState(null);
+
+  return (
+    <section className="section section--soft industries">
+      <div className="container">
+        <div className="section-intro section-intro--sm">
+          <Reveal className="eyebrow">{eyebrow}</Reveal>
+          <Reveal as="h2" delay={0.05}>
+            {h2}
+          </Reveal>
+        </div>
+
+        <ul className="industries__grid" onMouseLeave={() => setHovered(null)}>
+          {items.map((item, i) => (
+            <Reveal
+              as="li"
+              key={item}
+              delay={i * 0.03}
+              className={`industries__item ${hovered !== null && hovered !== i ? "is-dim" : ""}`}
+              onMouseEnter={() => setHovered(i)}
+            >
+              <span>{item}</span>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

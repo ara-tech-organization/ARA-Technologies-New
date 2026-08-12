@@ -1,0 +1,127 @@
+:root {
+  /* ---- Brand color system ---- */
+  /* Primary: red, matched to the live discovertechnologies.co palette (#ed2024 */
+  /* was its single most-used accent). Violet/blue/orange carry over from the */
+  /* ARA mark's rainbow "ARA" lettering as secondary/tertiary accents. */
+  --c-red-700: #9c1418;
+  --c-red-600: #c41e22;
+  --c-red-500: #e12b27;
+  --c-red-400: #ec5450;
+  --c-red-300: #f28f8c;
+  --c-red-100: #fbe2e1;
+  --c-red-50: #fdf1f0;
+
+  --c-violet-900: #2c0a66;
+  --c-violet-800: #3f0f94;
+  --c-violet-700: #5412c4;
+  --c-violet-600: #6d1eef;
+  --c-violet-500: #7e14ff;
+  --c-violet-400: #9a4bff;
+  --c-violet-300: #b98bff;
+  --c-violet-200: #d9c2ff;
+  --c-violet-100: #ede6ff;
+  --c-violet-50: #f6f1ff;
+
+  --c-blue-600: #1c4fd6;
+  --c-blue-500: #2f6bff;
+  --c-blue-400: #47bfff;
+  --c-blue-300: #7fd4ff;
+
+  --c-warm-500: #ff6a3d;
+  --c-warm-400: #ff8a5c;
+
+  --c-ink-900: #0c0708;
+  --c-ink-800: #170b0c;
+  --c-ink-700: #241214;
+  --c-ink-600: #3a1c1e;
+  --c-ink-500: #5c393a;
+
+  --c-white: #ffffff;
+  --c-paper: #fdfaf9;
+  --c-mist: #f7f0ef;
+  --c-line: #ede1e0;
+  --c-muted: #756463;
+  --c-muted-on-dark: #c9a8a7;
+
+  /* ---- Semantic tokens ---- */
+  --bg-page: var(--c-paper);
+  --bg-surface: var(--c-white);
+  --bg-soft: var(--c-mist);
+  --bg-dark: var(--c-ink-800);
+  --bg-dark-2: var(--c-ink-700);
+  --text-primary: var(--c-ink-900);
+  --text-on-dark: var(--c-white);
+  --text-muted: var(--c-muted);
+  --text-muted-on-dark: var(--c-muted-on-dark);
+  --border-soft: var(--c-line);
+  --border-on-dark: rgba(255, 255, 255, 0.14);
+
+  --brand-primary: var(--c-red-500);
+  --brand-primary-strong: var(--c-red-600);
+  --brand-secondary: var(--c-blue-400);
+  --brand-warm: var(--c-warm-500);
+  --brand-tint: var(--c-red-100);
+
+  /* Rotating accent set for per-item hover/index color (list numerals, tags,
+     dots) — separate from the red/black brand identity, used sparingly for
+     playful variety across repeating list items. */
+  --accent-aqua: #2ba9c4;
+  --accent-magenta: #d13d6b;
+  --accent-green: #4a9c49;
+  --accent-yellow: #c99400;
+  --accent-violet: #6a63c2;
+  --accent-orange: #d98400;
+
+  /* Solid, not gradient — matches the live site's flat red/black blocking */
+  --gradient-brand: var(--c-red-500);
+  --gradient-brand-soft: var(--c-red-100);
+  --gradient-dark: var(--c-ink-900);
+  --gradient-text: linear-gradient(100deg, var(--c-red-500) 0%, var(--c-warm-400) 100%);
+
+  /* ---- Typography ---- */
+  --font-body: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --fs-display: clamp(2.75rem, 2rem + 4.2vw, 7rem);
+  --fs-h1: clamp(2.25rem, 1.7rem + 3vw, 4.75rem);
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.8vw, 3.25rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.8vw, 1.85rem);
+  --fs-h4: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+  --fs-lead: clamp(1rem, 0.93rem + 0.35vw, 1.2rem);
+  --fs-body: 0.98rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.8125rem;
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-normal: 1.55;
+
+  /* ---- Spacing / layout ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1.1rem;
+  --space-md: 1.75rem;
+  --space-lg: 2.75rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  --space-3xl: 8rem;
+
+  --container-max: 1320px;
+  --container-pad: clamp(1.25rem, 4vw, 4rem);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-btn: 8px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 4px 20px rgba(12, 7, 8, 0.08);
+  --shadow-lift: 0 12px 32px rgba(12, 7, 8, 0.16);
+  --shadow-dark: 0 12px 32px rgba(0, 0, 0, 0.4);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.25s;
+  --dur-med: 0.6s;
+  --dur-slow: 1.1s;
+}

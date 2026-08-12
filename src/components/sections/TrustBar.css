@@ -1,0 +1,15 @@
+.trust-bar {
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.trust-bar__label {
+  margin-bottom: var(--space-sm);
+}
+
+.trust-bar__label span {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

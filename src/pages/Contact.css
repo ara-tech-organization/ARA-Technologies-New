@@ -1,0 +1,13 @@
+.contact-page__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .contact-page__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+}

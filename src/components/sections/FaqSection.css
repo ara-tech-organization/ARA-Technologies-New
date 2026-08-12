@@ -1,0 +1,28 @@
+.faq-section__grid {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.85fr) 1.6fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.faq-section__side {
+  position: sticky;
+  top: 7rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.faq-section__side h2 {
+  font-size: var(--fs-h2);
+  max-width: 16ch;
+}
+
+@media (max-width: 860px) {
+  .faq-section__grid {
+    grid-template-columns: 1fr;
+  }
+  .faq-section__side {
+    position: static;
+  }
+}

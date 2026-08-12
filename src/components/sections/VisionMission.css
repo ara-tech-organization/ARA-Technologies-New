@@ -1,0 +1,35 @@
+.vision-mission__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+}
+
+.vision-mission__block {
+  border-top: 1px solid var(--border-on-dark);
+  padding-top: var(--space-md);
+}
+
+.vision-mission__num {
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--c-blue-300);
+}
+
+.vision-mission__block h2 {
+  font-size: var(--fs-h2);
+  margin-block: var(--space-sm);
+  max-width: 14ch;
+}
+
+.vision-mission__block p {
+  color: var(--text-muted-on-dark);
+  font-size: var(--fs-lead);
+  max-width: 44ch;
+}
+
+@media (max-width: 760px) {
+  .vision-mission__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+}

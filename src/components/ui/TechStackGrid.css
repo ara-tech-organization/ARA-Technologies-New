@@ -1,0 +1,29 @@
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg) var(--space-xl);
+}
+
+.tech-grid__group h4 {
+  font-size: var(--fs-h4);
+  margin-bottom: 0.5rem;
+  color: var(--brand-primary);
+}
+
+.tech-grid__group p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: var(--lh-normal);
+}
+
+@media (max-width: 900px) {
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .tech-grid {
+    grid-template-columns: 1fr;
+  }
+}
