@@ -7,11 +7,17 @@
 .marquee__track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll var(--marquee-duration, 32s) linear infinite;
+  cursor: grab;
+  touch-action: pan-y;
 }
 
-.marquee:hover .marquee__track {
-  animation-play-state: paused;
+.marquee__track.is-dragging {
+  cursor: grabbing;
+}
+
+.marquee--static .marquee__track {
+  cursor: auto;
+  flex-wrap: wrap;
 }
 
 .marquee__item {
@@ -43,18 +49,9 @@
   color: var(--brand-primary);
 }
 
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .marquee__track {
-    animation: none;
     flex-wrap: wrap;
+    cursor: auto;
   }
 }

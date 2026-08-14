@@ -6,7 +6,7 @@
 
 .site-footer__top {
   display: grid;
-  grid-template-columns: minmax(260px, 1fr) 2fr;
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
   gap: var(--space-xl);
   padding-bottom: var(--space-xl);
   border-bottom: 1px solid var(--border-on-dark);
@@ -30,8 +30,13 @@
 
 .site-footer__columns {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-md);
+}
+
+.site-footer__column a,
+.site-footer__address {
+  overflow-wrap: break-word;
 }
 
 .site-footer__column h4 {
@@ -87,13 +92,13 @@
     grid-template-columns: 1fr;
   }
   .site-footer__columns {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 520px) {
   .site-footer__columns {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-lg) var(--space-md);
   }
 }

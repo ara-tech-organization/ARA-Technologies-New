@@ -36,7 +36,6 @@ export function Header() {
           <span className="site-header__logo-crop">
             <img src={logo} alt="" aria-hidden="true" />
           </span>
-          <span className="site-header__logo-text">Technologies</span>
         </Link>
 
         <nav className="site-header__nav" aria-label="Primary">

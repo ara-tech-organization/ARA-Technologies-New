@@ -1,0 +1,88 @@
+.built-by-ara__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+}
+
+.built-by-ara__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.4s var(--ease-out),
+    opacity 0.8s var(--ease-out), clip-path 0.8s var(--ease-out);
+  transition-delay: 0s, 0s, 0s, var(--reveal-delay, 0s), var(--reveal-delay, 0s);
+}
+
+.built-by-ara__grid.is-in-view .built-by-ara__card {
+  opacity: 1;
+  clip-path: inset(0 0 0% 0);
+}
+
+.built-by-ara__card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--item-accent, var(--brand-primary));
+}
+
+.built-by-ara__mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(220px circle at var(--mesh-x, 20%) var(--mesh-y, 20%), var(--item-accent, var(--brand-primary)) 0%, transparent 70%);
+  opacity: 0.08;
+  transition: opacity 0.4s var(--ease-out);
+  pointer-events: none;
+}
+
+.built-by-ara__card:hover .built-by-ara__mesh {
+  opacity: 0.18;
+}
+
+.built-by-ara__name {
+  position: relative;
+  z-index: 1;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+
+.built-by-ara__arrow {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  color: var(--item-accent, var(--brand-primary));
+  transform: translate(var(--ax, 0px), var(--ay, 0px));
+  transition: transform 0.25s var(--ease-out), background 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+
+.built-by-ara__card:hover .built-by-ara__arrow {
+  background: var(--item-accent, var(--brand-primary));
+  color: var(--c-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .built-by-ara__arrow {
+    transform: none !important;
+  }
+  .built-by-ara__card {
+    opacity: 1;
+    clip-path: none;
+    transition: none;
+  }
+}

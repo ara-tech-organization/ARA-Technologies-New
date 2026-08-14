@@ -1,0 +1,8 @@
+.scroll-text {
+  display: block;
+}
+
+.scroll-text__word {
+  display: inline-block;
+  will-change: opacity, filter;
+}

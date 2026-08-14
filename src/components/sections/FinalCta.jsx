@@ -5,7 +5,6 @@ import "./FinalCta.css";
 export function FinalCta({ heading, body, primaryCta, secondaryCta }) {
   return (
     <section className="section final-cta">
-      <div className="final-cta__glow" aria-hidden="true" />
       <div className="container final-cta__content">
         <Reveal as="h2">{heading}</Reveal>
         {body && (
@@ -15,7 +14,7 @@ export function FinalCta({ heading, body, primaryCta, secondaryCta }) {
         )}
         <Reveal className="final-cta__actions" delay={0.16}>
           {primaryCta && <Button {...primaryCta} variant="primary" />}
-          {secondaryCta && <Button {...secondaryCta} variant="ghost-light" />}
+          {secondaryCta && <Button {...secondaryCta} variant="outline" />}
         </Reveal>
       </div>
     </section>

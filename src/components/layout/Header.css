@@ -24,8 +24,8 @@
 
 .site-header__logo {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0.5rem;
   font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: -0.01em;
@@ -34,24 +34,15 @@
 }
 
 .site-header__logo-crop {
-  display: block;
-  width: 148px;
-  height: 34px;
-  overflow: hidden;
-  position: relative;
+  display: flex;
+  align-items: center;
+  height: 88px;
 }
 
 .site-header__logo-crop img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 148px;
-  height: auto;
-  max-width: none;
-}
-
-.site-header__logo-text {
-  color: var(--text-primary);
+  height: 100%;
+  width: auto;
+  object-fit: contain;
 }
 
 .site-header__nav {

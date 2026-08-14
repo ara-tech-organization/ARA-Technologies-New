@@ -46,6 +46,7 @@ export function Button({ label, type, to, onClick, submit = false, variant = "pr
     className: classes,
     onMouseMove: handleMove,
     onMouseLeave: handleLeave,
+    ...rest,
   };
 
   if (to) {
@@ -71,7 +72,7 @@ export function Button({ label, type, to, onClick, submit = false, variant = "pr
   }
 
   return (
-    <button type={submit ? "submit" : "button"} onClick={onClick} {...rest} {...sharedProps}>
+    <button type={submit ? "submit" : "button"} onClick={onClick} {...sharedProps}>
       {content}
     </button>
   );

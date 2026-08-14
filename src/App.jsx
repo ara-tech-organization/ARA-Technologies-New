@@ -8,6 +8,7 @@ import About from "./pages/About";
 import Services from "./pages/Services";
 import ServiceDetail from "./pages/ServiceDetail";
 import Products from "./pages/Products";
+import Educonnect from "./pages/Educonnect";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -28,6 +29,7 @@ function App() {
             <Route key={service.slug} path={service.slug} element={<ServiceDetail slug={service.slug} />} />
           ))}
           <Route path="/our-products" element={<Products />} />
+          <Route path="/educonnect" element={<Educonnect />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

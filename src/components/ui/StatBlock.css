@@ -28,6 +28,12 @@
   color: var(--text-muted-on-dark);
 }
 
+.section--brand .stat-block__value {
+  background: none;
+  -webkit-text-fill-color: initial;
+  color: var(--c-white);
+}
+
 .stat-block--static {
   opacity: 0;
   transform: translateY(14px);

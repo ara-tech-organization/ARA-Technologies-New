@@ -1,0 +1,198 @@
+/* ---- Hero: normal document flow, no sticky pin — verified directly
+   against keka.com that this is how they actually build it. One absolutely
+   positioned background (the landscape + people images, stacked into a
+   single continuous column) sits behind ordinary content that scrolls with
+   the page at plain 1:1 speed, exactly like every other section. ---- */
+
+.eh-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 7.5rem;
+  padding-bottom: 6rem;
+  background: var(--c-red-50);
+  color: var(--text-primary);
+}
+
+/* ---- Background: landscape + people overlap slightly so the people
+   image's fade-in mask always blends onto the tail of the landscape image
+   behind it — never onto bare background — reading as one continuous
+   environment instead of two stacked photos. ---- */
+
+.eh-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.eh-hero__bg-landscape {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 64%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  z-index: 1;
+}
+
+.eh-hero__bg-people {
+  position: absolute;
+  top: 42%;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 64%;
+  object-fit: cover;
+  object-position: center bottom;
+  display: block;
+  z-index: 2;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%);
+}
+
+.eh-hero__atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  /* Kept deliberately faint: the two gradients overlap at the top-left
+     corner, so stacking them at higher alpha reads as a solid white patch
+     sitting on top of the photo instead of a subtle vignette. */
+  background:
+    linear-gradient(180deg, rgba(253, 241, 240, 0.2) 0%, rgba(253, 241, 240, 0) 18%, rgba(253, 241, 240, 0) 55%, rgba(28, 10, 11, 0.14) 100%),
+    linear-gradient(90deg, rgba(253, 241, 240, 0.15) 0%, rgba(253, 241, 240, 0) 28%);
+}
+
+/* ---- Foreground: normal flow, scrolls with the page at 1:1 speed like any
+   other section content — no scroll-linked motion at all. ---- */
+
+.eh-hero__layout {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eh-hero__scene {
+  max-width: 760px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eh-hero__eyebrow {
+  margin-bottom: var(--space-sm);
+}
+
+.eh-hero__headline {
+  font-size: clamp(2rem, 1rem + 3.6vw, 4rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.eh-hero__line-wrap {
+  display: block;
+  overflow: hidden;
+}
+
+.eh-hero__line {
+  display: block;
+}
+
+.eh-hero__body {
+  max-width: 46ch;
+  margin-top: var(--space-md);
+  font-size: clamp(0.95rem, 0.88rem + 0.25vw, 1.1rem);
+  color: var(--text-muted);
+}
+
+.eh-hero__actions {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---- Dashboard: ordinary flow content below the headline — no
+   scroll-linked transform. Only its own mount entrance + a slow idle
+   float. ---- */
+
+.eh-hero__dashboard {
+  position: relative;
+  z-index: 15;
+  width: min(56vw, 680px);
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+}
+
+.eh-hero__dashboard-glow {
+  position: absolute;
+  inset: -14% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(60% 60% at 50% 38%, rgba(225, 43, 39, 0.2), transparent 70%);
+  filter: blur(28px);
+}
+
+.eh-hero__dashboard-tilt {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.eh-hero__dashboard-image {
+  width: 100%;
+  display: block;
+}
+
+@media (max-width: 1200px) {
+  .eh-hero {
+    padding-top: 7rem;
+  }
+  .eh-hero__dashboard {
+    width: min(80%, 500px);
+  }
+}
+
+@media (max-width: 900px) {
+  .eh-hero {
+    padding-top: 6.5rem;
+  }
+
+  .eh-hero__scene {
+    max-width: 100%;
+  }
+
+  .eh-hero__dashboard {
+    width: min(85%, 400px);
+  }
+}
+
+@media (max-width: 640px) {
+  .eh-hero {
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+  }
+
+  .eh-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .eh-hero__actions .btn {
+    width: 100%;
+  }
+
+  .eh-hero__dashboard {
+    width: min(94%, 380px);
+  }
+}

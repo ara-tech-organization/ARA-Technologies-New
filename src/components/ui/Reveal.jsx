@@ -2,11 +2,12 @@ import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
 
 const DIRECTIONS = {
-  up: { y: 28, x: 0 },
-  down: { y: -28, x: 0 },
-  left: { x: 28, y: 0 },
-  right: { x: -28, y: 0 },
-  none: { x: 0, y: 0 },
+  up: { y: 34, x: 0, scale: 0.95 },
+  down: { y: -34, x: 0, scale: 0.95 },
+  left: { x: 34, y: 0, scale: 0.95 },
+  right: { x: -34, y: 0, scale: 0.95 },
+  pop: { x: 0, y: 0, scale: 0.9 },
+  none: { x: 0, y: 0, scale: 1 },
 };
 
 export function Reveal({
@@ -37,7 +38,7 @@ export function Reveal({
     <Component
       className={className}
       initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
       viewport={{ once, amount }}
       transition={{ duration, delay, ease: [0.16, 1, 0.3, 1] }}
       {...rest}

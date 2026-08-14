@@ -1,0 +1,117 @@
+.contact-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 9.5rem;
+  padding-bottom: var(--space-xl);
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.contact-hero__canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  mask-image: radial-gradient(65% 75% at 50% 30%, black 40%, transparent 92%);
+  -webkit-mask-image: radial-gradient(65% 75% at 50% 30%, black 40%, transparent 92%);
+}
+
+.contact-hero__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contact-hero__ghost-num {
+  z-index: 0;
+  top: -1rem;
+  right: clamp(0.5rem, 5vw, 4rem);
+  font-size: clamp(9rem, 6rem + 14vw, 18rem);
+  --ghost-opacity: 0.05;
+}
+
+.contact-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.contact-hero__content .section-top {
+  justify-content: center;
+}
+
+.contact-hero__heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-md);
+  font-size: clamp(2.4rem, 1.7rem + 3.8vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.contact-hero__word-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.contact-hero__word {
+  display: inline-block;
+  will-change: transform;
+}
+
+.contact-hero__body {
+  margin-top: var(--space-md);
+  margin-inline: auto;
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+  max-width: 58ch;
+}
+
+.contact-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: var(--space-lg);
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.contact-hero__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--c-red-100);
+  animation: contact-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes contact-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.25); }
+}
+
+@media (max-width: 700px) {
+  .contact-hero {
+    padding-top: 7.5rem;
+  }
+  .contact-hero__ghost-num {
+    font-size: 6.5rem;
+    top: -0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-hero__badge-dot {
+    animation: none;
+  }
+}

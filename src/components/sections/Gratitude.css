@@ -1,55 +1,93 @@
 .gratitude {
   position: relative;
-  background: var(--gradient-dark);
-  color: var(--text-on-dark);
+  background: linear-gradient(160deg, var(--c-red-50) 0%, var(--c-red-100) 100%);
+  color: var(--text-primary);
   overflow: hidden;
-  text-align: center;
+}
+
+.gratitude__texture {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(12, 7, 8, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(85% 70% at 85% 20%, #000 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .gratitude__glow {
   position: absolute;
-  top: 10%;
-  left: 50%;
-  width: min(60vw, 760px);
-  height: min(60vw, 760px);
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(255, 138, 92, 0.25) 0%, rgba(255, 138, 92, 0) 65%);
+  top: -10%;
+  left: -5%;
+  width: min(55vw, 700px);
+  height: min(55vw, 700px);
+  background: radial-gradient(circle, rgba(255, 138, 92, 0.22) 0%, rgba(255, 138, 92, 0) 65%);
   pointer-events: none;
 }
 
-.gratitude__content {
+.gratitude__grid {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-2xl);
   align-items: center;
-  gap: var(--space-md);
-  max-width: 720px;
-  margin-inline: auto;
 }
 
-.gratitude__content h2 {
+.gratitude__intro h2 {
   font-size: var(--fs-h1);
+  max-width: 14ch;
 }
 
 .gratitude__body {
-  color: var(--text-muted-on-dark);
+  color: var(--text-muted);
   font-size: var(--fs-lead);
-  max-width: 56ch;
+  max-width: 48ch;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.gratitude__card {
+  position: relative;
+  padding: var(--space-xl) var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--c-ink-900);
+  border: 1px solid var(--border-on-dark);
+  color: var(--text-on-dark);
+}
+
+.gratitude__mark {
+  display: inline-flex;
+  color: var(--c-warm-400);
+  opacity: 0.9;
+  margin-bottom: var(--space-sm);
 }
 
 .gratitude__quote {
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  font-size: clamp(1.1rem, 0.98rem + 0.5vw, 1.35rem);
   font-style: italic;
   font-weight: 500;
   line-height: var(--lh-normal);
-  max-width: 48ch;
-  padding: var(--space-md) var(--space-lg);
-  border-left: 2px solid var(--c-warm-400);
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.05);
 }
 
 .gratitude__final-line {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-on-dark);
   color: var(--c-warm-400);
   font-weight: 600;
+}
+
+@media (max-width: 800px) {
+  .gratitude__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .gratitude__intro h2 {
+    max-width: none;
+  }
+  .gratitude__body {
+    margin-inline: auto;
+  }
+  .gratitude__card {
+    text-align: left;
+  }
 }

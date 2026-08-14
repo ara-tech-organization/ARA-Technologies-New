@@ -1,20 +1,9 @@
 .final-cta {
   position: relative;
-  background: var(--gradient-dark);
-  color: var(--text-on-dark);
+  background: var(--c-red-100);
+  color: var(--text-primary);
   overflow: hidden;
   text-align: center;
-}
-
-.final-cta__glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(70vw, 900px);
-  height: min(70vw, 900px);
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(225, 43, 39, 0.32) 0%, rgba(225, 43, 39, 0) 65%);
-  pointer-events: none;
 }
 
 .final-cta__content {
@@ -33,7 +22,7 @@
 }
 
 .final-cta__content p {
-  color: var(--text-muted-on-dark);
+  color: var(--text-muted);
   font-size: var(--fs-lead);
   max-width: 52ch;
 }

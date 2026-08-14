@@ -14,14 +14,14 @@ export const projectsHero = {
 };
 
 export const featuredWork = [
-  { name: "MSMS", category: "Education", url: "https://msmstj.in/" },
-  { name: "Dr. Jaswanthini Clinic", category: "Aesthetic Clinic", url: "https://drjaswanthini.com/" },
-  { name: "Adhi Mind Wellness Centre", category: "Wellness Centre", url: "https://adhimindwellnesscentre.com/" },
-  { name: "Envisol", category: "Eco-Friendly Manufacturing", url: "https://envisolbioplast.com/" },
-  { name: "Intel Vidhyalaya", category: "Education", url: "https://intelvidyalaya.in/" },
-  { name: "Timeline Studios", category: "Photography", url: "https://timelinestudios.in/" },
-  { name: "Little Ella", category: "Education", url: "https://littleella.school/" },
-  { name: "Bonita", category: "Aesthetic Clinic", url: "https://bonitaasalem.in/" },
+  { name: "MSMS", category: "Education", url: "https://msmstj.in/", image: "/projects/msms.jpeg" },
+  { name: "Dr. Jaswanthini Clinic", category: "Aesthetic Clinic", url: "https://drjaswanthini.com/", image: "/projects/jaswanthini.jpeg" },
+  { name: "Adhi Mind Wellness Centre", category: "Wellness Centre", url: "https://adhimindwellnesscentre.com/", image: "/projects/adhimind.jpeg" },
+  { name: "Envisol", category: "Eco-Friendly Manufacturing", url: "https://envisolbioplast.com/", image: "/projects/envisol.jpeg" },
+  { name: "Intel Vidhyalaya", category: "Education", url: "https://intelvidyalaya.in/", image: "/projects/intelvidhyalaya.jpeg" },
+  { name: "Timeline Studios", category: "Photography", url: "https://timelinestudios.in/", image: "/projects/timeline.jpeg" },
+  { name: "Little Ella", category: "Education", url: "https://littleella.school/", image: "/projects/littleella.jpeg" },
+  { name: "Bonita", category: "Aesthetic Clinic", url: "https://bonitaasalem.in/", image: "/projects/bonita.jpeg" },
 ];
 
 // A single aesthetic-clinic brand (GroHair / GloSkin) deployed as a

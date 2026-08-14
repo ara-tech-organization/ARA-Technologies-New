@@ -16,7 +16,7 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 700;
   line-height: var(--lh-tight);
   letter-spacing: -0.01em;
 }
@@ -30,6 +30,7 @@ h1, h2, h3, h4 {
 
 .section {
   position: relative;
+  overflow-x: hidden;
   padding-block: var(--space-2xl);
 }
 
@@ -145,22 +146,41 @@ button:focus-visible,
   font-size: 1rem;
 }
 
-.internal-products {
+/* ---- Oversized watermark numerals — signature motif for the About / Services /
+   Projects redesign. Each usage sets its own size/position and, optionally,
+   --ghost-color / --ghost-opacity, plus a narrow-viewport override. ---- */
+.ghost-num {
+  position: absolute;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--ghost-color, var(--brand-primary));
+  opacity: var(--ghost-opacity, 0.07);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* ---- Swiss-grid index numbering — small numeral label paired with an
+   .eyebrow, used by the About page's minimal redesign. ---- */
+.section-top {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
 }
 
-.internal-products__item {
-  padding: 0.9rem 1.4rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-soft);
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: border-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+.index-num {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
 }
 
-.internal-products__item:hover {
-  border-color: var(--brand-primary);
-  color: var(--brand-primary);
+/* ---- Sonar ping — expanding, fading ring behind a status dot. Used on
+   "live"/active indicators (hero badge, divider nodes). ---- */
+@keyframes sonar-ping {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2.8); opacity: 0; }
 }

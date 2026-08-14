@@ -34,3 +34,57 @@
 .industries__item.is-dim {
   opacity: 0.45;
 }
+
+/* --- Horizontal pinned-scroll variant (desktop, motion-safe) --- */
+
+.industries__pin-wrapper {
+  position: relative;
+  height: calc(var(--item-count, 10) * 26vh);
+  margin-top: var(--space-lg);
+}
+
+.industries__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.industries__track {
+  display: flex;
+  gap: var(--space-lg);
+  padding-inline: var(--container-pad);
+  width: max-content;
+}
+
+.industries__card {
+  width: min(320px, 70vw);
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--item-accent, var(--brand-primary));
+  box-shadow: var(--shadow-lift);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.industries__card-index {
+  font-size: clamp(2.4rem, 2rem + 1.5vw, 3.4rem);
+  font-weight: 700;
+  color: var(--item-accent, var(--brand-primary));
+  line-height: 1;
+  margin-bottom: auto;
+}
+
+.industries__card-name {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  max-width: 14ch;
+}

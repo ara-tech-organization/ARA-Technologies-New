@@ -1,10 +1,12 @@
+import { useEffect, useMemo } from "react";
 import { PageMeta } from "../components/layout/PageMeta";
-import { PageHero } from "../components/sections/PageHero";
-import { FeaturedWorkList } from "../components/sections/FeaturedWorkList";
+import { ProjectsHero } from "../components/sections/ProjectsHero";
+import { ProjectsShowcase } from "../components/sections/ProjectsShowcase";
+import { NetworkSpotlight } from "../components/sections/NetworkSpotlight";
+import { BuiltByAra } from "../components/sections/BuiltByAra";
 import { SectionIntro } from "../components/ui/SectionIntro";
-import { Pills } from "../components/ui/Pills";
-import { StatsRow } from "../components/ui/StatsRow";
 import { Gratitude } from "../components/sections/Gratitude";
+import { CursorSpotlight } from "../components/ui/CursorSpotlight";
 import {
   projectsSeo,
   projectsHero,
@@ -13,66 +15,66 @@ import {
   internalProducts,
   gratitude,
 } from "../data/projects";
+import "./Projects.css";
 
 export default function Projects() {
+  const tickerItems = useMemo(() => featuredWork.map((item) => item.name), []);
+
+  useEffect(() => {
+    document.body.classList.add("has-custom-cursor");
+    return () => document.body.classList.remove("has-custom-cursor");
+  }, []);
+
   return (
-    <>
+    <div className="projects-page">
+      <span className="projects-page__grain" aria-hidden="true" />
+      <CursorSpotlight />
+
       <PageMeta title={projectsSeo.title} description={projectsSeo.description} canonical={projectsSeo.canonical} />
 
-      <PageHero
+      <ProjectsHero
+        id="work-intro"
         eyebrow="Our Work"
         h1={projectsHero.h1}
         body={projectsHero.body}
-        extra={
-          <div style={{ marginTop: "var(--space-md)" }}>
-            <StatsRow
-              stats={[
-                { value: "150+", label: "Projects Delivered" },
-                { value: "50+", label: "Happy Clients" },
-                { value: "99%", label: "Client Satisfaction" },
-              ]}
-            />
-          </div>
-        }
+        tickerItems={tickerItems}
+        deckItems={featuredWork.slice(0, 4)}
+        stats={[
+          { value: "150+", label: "Projects Delivered" },
+          { value: "50+", label: "Happy Clients" },
+          { value: "99%", label: "Client Satisfaction" },
+        ]}
       />
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <FeaturedWorkList items={featuredWork} />
-        </div>
-      </section>
-
-      <section className="section section--soft">
+      <section id="work-showcase" className="section">
         <div className="container">
           <SectionIntro
-            eyebrow="Franchise Network"
-            heading={franchiseNetwork.brand}
-            body={`${franchiseNetwork.category} — deployed as a dedicated site per location, across ${franchiseNetwork.locations.length} cities in Tamil Nadu and beyond.`}
+            eyebrow="Selected Work"
+            heading="Handpicked Case Studies"
+            body="A closer look at the products and platforms we've shipped — live screenshots, straight from the browser."
           />
-          <Pills items={franchiseNetwork.locations} />
+          <ProjectsShowcase items={featuredWork} />
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <SectionIntro eyebrow="Built by ARA" heading="Also From Our Own Studio" />
-          <div className="internal-products">
-            {internalProducts.map((p) => (
-              <a key={p.name} href={p.url} target="_blank" rel="noreferrer" className="internal-products__item">
-                {p.name}
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      <NetworkSpotlight
+        id="work-network"
+        eyebrow="Franchise Network"
+        brand={franchiseNetwork.brand}
+        category={franchiseNetwork.category}
+        locations={franchiseNetwork.locations}
+      />
+
+      <BuiltByAra id="work-studio" eyebrow="Built by ARA" heading="Also From Our Own Studio" items={internalProducts} />
 
       <Gratitude
+        id="work-thanks"
         heading={gratitude.heading}
         body={gratitude.body}
         quote={gratitude.quote}
         finalLine={gratitude.finalLine}
         cta={gratitude.cta}
       />
-    </>
+    </div>
   );
 }

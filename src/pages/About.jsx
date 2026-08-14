@@ -1,9 +1,10 @@
 import { PageMeta } from "../components/layout/PageMeta";
-import { PageHero } from "../components/sections/PageHero";
-import { Intro } from "../components/sections/Intro";
+import { AboutHero } from "../components/sections/AboutHero";
+import { TrustBar } from "../components/sections/TrustBar";
+import { WhoWeAre } from "../components/sections/WhoWeAre";
+import { StatsStrip } from "../components/sections/StatsStrip";
 import { VisionMission } from "../components/sections/VisionMission";
-import { SectionIntro } from "../components/ui/SectionIntro";
-import { NumberedFeatureList } from "../components/ui/NumberedFeatureList";
+import { PhilosophyStack } from "../components/sections/PhilosophyStack";
 import { FinalCta } from "../components/sections/FinalCta";
 import {
   aboutSeo,
@@ -19,23 +20,17 @@ export default function About() {
     <>
       <PageMeta title={aboutSeo.title} description={aboutSeo.description} canonical={aboutSeo.canonical} />
 
-      <PageHero
-        eyebrow={aboutHero.eyebrow}
-        h1={aboutHero.h1}
-        body={aboutHero.body}
-        primaryCta={aboutHero.cta}
-      />
+      <AboutHero eyebrow={aboutHero.eyebrow} h1={aboutHero.h1} body={aboutHero.body} cta={aboutHero.cta} />
 
-      <Intro eyebrow={aboutWhoWeAre.eyebrow} h2={aboutWhoWeAre.h2} body={aboutWhoWeAre.body} />
+      <TrustBar />
+
+      <WhoWeAre eyebrow={aboutWhoWeAre.eyebrow} h2={aboutWhoWeAre.h2} body={aboutWhoWeAre.body} />
+
+      <StatsStrip />
 
       <VisionMission items={aboutVisionMission} />
 
-      <section className="section">
-        <div className="container">
-          <SectionIntro eyebrow="Philosophy" heading={aboutPhilosophy.h2} body={aboutPhilosophy.intro} />
-          <NumberedFeatureList items={aboutPhilosophy.items} columns={3} />
-        </div>
-      </section>
+      <PhilosophyStack eyebrow="Philosophy" h2={aboutPhilosophy.h2} intro={aboutPhilosophy.intro} items={aboutPhilosophy.items} />
 
       <FinalCta
         heading={aboutFinalCta.h2}
