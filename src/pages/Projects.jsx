@@ -38,7 +38,6 @@ export default function Projects() {
         h1={projectsHero.h1}
         body={projectsHero.body}
         tickerItems={tickerItems}
-        deckItems={featuredWork.slice(0, 4)}
         stats={[
           { value: "150+", label: "Projects Delivered" },
           { value: "50+", label: "Happy Clients" },

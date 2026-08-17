@@ -1,11 +1,27 @@
+import { useRef } from "react";
 import { motion } from "framer-motion";
 import { StatsRow } from "../ui/StatsRow";
 import { Marquee } from "../ui/Marquee";
-import { useParallax } from "../../lib/useParallax";
+import { ProjectsHeroScene3D } from "./ProjectsHeroScene3D";
 import { useScrollParallax } from "../../lib/useScrollParallax";
-import { useTilt } from "../../lib/useTilt";
 import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
 import "./ProjectsHero.css";
+
+// Two soft glows drifting well behind everything else, at a fraction of the
+// 3D scene's scroll speed — the slowest layer in the depth stack, so the
+// whole hero reads as layered depth rather than the parallax living only
+// inside the canvas.
+function BackgroundGlow() {
+  const [refA, yA] = useScrollParallax(22);
+  const [refB, yB] = useScrollParallax(14);
+
+  return (
+    <div className="projects-hero__bg" aria-hidden="true">
+      <motion.span ref={refA} className="projects-hero__glow is-a" style={{ y: yA }} />
+      <motion.span ref={refB} className="projects-hero__glow is-b" style={{ y: yB }} />
+    </div>
+  );
+}
 
 // Word-by-word mask reveal — each word slides up out of its own clipped
 // wrapper instead of the whole line fading as one block.
@@ -36,66 +52,14 @@ function KineticHeading({ text }) {
   );
 }
 
-// Bento collage — real project screenshots in an asymmetric static grid,
-// each tile tilting toward the pointer on hover. No auto-motion; the "wow"
-// comes from the layout and per-tile depth response, not a moving loop.
-function BentoTile({ item, index }) {
-  const tiltRef = useTilt({ max: 6, scale: 1.02 });
-  const reducedMotion = usePrefersReducedMotion();
-
-  return (
-    <motion.div
-      ref={tiltRef}
-      className="projects-hero__bento-tile"
-      initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 0.35 + index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-    >
-      <img src={item.image} alt="" loading="lazy" />
-    </motion.div>
-  );
-}
-
-function HeroBento({ items }) {
-  if (!items || items.length === 0) return null;
-
-  return (
-    <div className="projects-hero__bento" aria-hidden="true">
-      {items.map((item, i) => (
-        <BentoTile key={item.name} item={item} index={i} />
-      ))}
-    </div>
-  );
-}
-
-export function ProjectsHero({ id, eyebrow, h1, body, stats, tickerItems, deckItems, ghostLabel = "150+" }) {
+export function ProjectsHero({ id, eyebrow, h1, body, stats, tickerItems }) {
   const reducedMotion = usePrefersReducedMotion();
   const initial = reducedMotion ? false : { opacity: 0, y: 22 };
-  const [fieldRef, pos] = useParallax();
-  const [ghostRef, ghostY] = useScrollParallax(70);
-
-  const fieldStyle = reducedMotion
-    ? undefined
-    : {
-        "--px": pos.x.toFixed(3),
-        "--py": pos.y.toFixed(3),
-      };
+  const sectionRef = useRef(null);
 
   return (
-    <section id={id} className="projects-hero" ref={fieldRef}>
-      <div className="projects-hero__field" style={fieldStyle} aria-hidden="true">
-        <span className="projects-hero__orb projects-hero__orb--a" />
-        <span className="projects-hero__orb projects-hero__orb--b" />
-        <span className="projects-hero__orb projects-hero__orb--c" />
-      </div>
-      <motion.span
-        ref={ghostRef}
-        className="ghost-num projects-hero__ghost-num"
-        style={{ y: ghostY }}
-        aria-hidden="true"
-      >
-        {ghostLabel}
-      </motion.span>
+    <section id={id} className="projects-hero" ref={sectionRef}>
+      <BackgroundGlow />
 
       <div className="container projects-hero__grid">
         <div className="projects-hero__content">
@@ -121,7 +85,7 @@ export function ProjectsHero({ id, eyebrow, h1, body, stats, tickerItems, deckIt
           )}
         </div>
 
-        <HeroBento items={deckItems} />
+        <ProjectsHeroScene3D sectionRef={sectionRef} />
       </div>
 
       {tickerItems && tickerItems.length > 0 && (
