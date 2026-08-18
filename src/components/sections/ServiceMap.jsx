@@ -26,18 +26,15 @@ export function ServiceMap({ eyebrow, h2, body, items }) {
               className="service-map__card"
               style={{ "--item-accent": accentAt(i) }}
             >
-              <span className="service-map__card-number" aria-hidden="true">
-                {item.index}
-              </span>
-
               <div className="service-map__card-top">
+                <span className="service-map__card-index">{item.index}</span>
                 <span className="service-map__tag">{item.tag}</span>
               </div>
 
               <h3 className="service-map__card-title">{item.title}</h3>
               <p className="service-map__card-body">{item.body}</p>
 
-              <Link className="service-map__cta" to={item.to}>
+              <span className="service-map__card-cta" aria-hidden="true">
                 Explore Service
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path
@@ -48,9 +45,9 @@ export function ServiceMap({ eyebrow, h2, body, items }) {
                     strokeLinejoin="round"
                   />
                 </svg>
-              </Link>
+              </span>
 
-              <div className="service-map__card-glow" aria-hidden="true" />
+              <Link className="service-map__card-link" to={item.to} aria-label={`Explore ${item.title}`} />
             </Reveal>
           ))}
         </div>

@@ -10,3 +10,15 @@ const ACCENTS = [
 export function accentAt(index) {
   return ACCENTS[index % ACCENTS.length];
 }
+
+const RED_SHADES = [
+  "var(--c-red-600)",
+  "var(--c-red-400)",
+  "var(--c-red-700)",
+  "var(--c-red-500)",
+  "var(--c-warm-500)",
+];
+
+export function redShadeAt(index) {
+  return RED_SHADES[index % RED_SHADES.length];
+}

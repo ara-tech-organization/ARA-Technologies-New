@@ -1,0 +1,8 @@
+.process-section {
+  padding-bottom: var(--space-lg);
+}
+
+.process-section .container {
+  position: relative;
+  z-index: 1;
+}

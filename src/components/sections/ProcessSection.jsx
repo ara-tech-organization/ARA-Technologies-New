@@ -1,6 +1,7 @@
 import { SectionIntro } from "../ui/SectionIntro";
 import { ProcessTimeline } from "../ui/ProcessTimeline";
 import { Button } from "../ui/Button";
+import "./ProcessSection.css";
 
 export function ProcessSection({ eyebrow, h2, body, steps, cta, tone = "" }) {
   return (
@@ -9,7 +10,7 @@ export function ProcessSection({ eyebrow, h2, body, steps, cta, tone = "" }) {
         <SectionIntro eyebrow={eyebrow} heading={h2} body={body} />
         <ProcessTimeline steps={steps} />
         {cta && (
-          <div style={{ marginTop: "var(--space-xl)" }}>
+          <div style={{ marginTop: "var(--space-xl)", display: "flex", justifyContent: "center" }}>
             <Button {...cta} variant={tone === "section--dark" ? "ghost-light" : "primary"} />
           </div>
         )}

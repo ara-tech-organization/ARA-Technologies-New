@@ -1,36 +1,105 @@
-.industries__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 1px;
-  background: var(--border-soft);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-md);
+.industries {
   overflow: hidden;
 }
 
-.industries__item {
-  background: var(--bg-surface);
-  padding: var(--space-lg) var(--space-md);
+.industries::before {
+  content: "";
+  position: absolute;
+  top: -25%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(60vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-red-300) 18%, transparent) 0%, transparent 100%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.industries .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Dual counter-scrolling rows of sector pills — replaces the flat
+   uniform grid with a living, kukie-style marquee. Full-bleed (outside
+   .container) so the loop reads as endless rather than boxed in. ---- */
+.industries__marquee {
+  position: relative;
+  z-index: 1;
   display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: var(--space-lg);
+}
+
+.industries__row {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.industries__track {
+  display: flex;
+  width: max-content;
+  gap: 1.1rem;
+}
+
+.industries__track--left {
+  animation: industries-scroll-left 34s linear infinite;
+}
+
+.industries__track--right {
+  animation: industries-scroll-right 38s linear infinite;
+  padding-left: 3rem;
+}
+
+.industries__row:hover .industries__track {
+  animation-play-state: paused;
+}
+
+@keyframes industries-scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes industries-scroll-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.industries__pill {
+  flex: 0 0 auto;
+  display: inline-flex;
   align-items: center;
-  min-height: 120px;
-  transition: opacity 0.35s var(--ease-out), background 0.35s var(--ease-out);
-}
-
-.industries__item span {
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.6rem);
+  font-size: clamp(1rem, 0.92rem + 0.4vw, 1.25rem);
   font-weight: 600;
-  transition: color 0.3s var(--ease-out);
+  color: var(--item-accent);
+  background: color-mix(in srgb, var(--item-accent) 8%, var(--bg-surface));
+  border: 1px solid color-mix(in srgb, var(--item-accent) 30%, var(--border-soft));
+  border-radius: var(--radius-pill);
+  padding: 0.9rem 1.7rem;
+  white-space: nowrap;
+  transition: transform 0.3s var(--ease-out), background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
 }
 
-.industries__item:hover {
-  background: var(--item-accent, var(--brand-primary));
-}
-
-.industries__item:hover span {
+.industries__pill:hover {
+  transform: translateY(-3px);
+  background: var(--item-accent);
   color: var(--c-white);
+  box-shadow: var(--shadow-soft);
 }
 
-.industries__item.is-dim {
-  opacity: 0.45;
+.industries__static {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: var(--space-lg);
+}
+
+@media (max-width: 640px) {
+  .industries__pill {
+    font-size: 0.95rem;
+    padding: 0.75rem 1.3rem;
+  }
 }

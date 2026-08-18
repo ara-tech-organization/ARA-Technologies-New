@@ -1,3 +1,26 @@
+.faq-section {
+  overflow: hidden;
+  padding-block: var(--space-lg);
+}
+
+.faq-section__glow {
+  position: absolute;
+  top: -18%;
+  right: -6%;
+  width: min(42vw, 500px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-red-300) 16%, transparent) 0%, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.faq-section .container {
+  position: relative;
+  z-index: 1;
+}
+
 .faq-section__grid {
   display: grid;
   grid-template-columns: minmax(200px, 0.85fr) 1.6fr;
@@ -6,8 +29,8 @@
 }
 
 .faq-section__side {
-  position: sticky;
-  top: 7rem;
+  position: relative;
+  align-self: start;
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);

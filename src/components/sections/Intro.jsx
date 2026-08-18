@@ -8,6 +8,7 @@ export function Intro({ eyebrow, h2, body, cta }) {
 
   return (
     <section className="section intro" ref={ref}>
+      <span className="ghost-num intro__ghost-num" aria-hidden="true">01</span>
       <div className="container intro__grid">
         <div className="intro__text">
           <Reveal className="eyebrow">{eyebrow}</Reveal>

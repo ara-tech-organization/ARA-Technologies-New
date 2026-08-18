@@ -1,82 +1,162 @@
-.process-timeline {
+/* ---- Horizontal dotted wave — a single stroke winds left to right, each
+   step's dot sitting alternately on its crest/trough with its card floating
+   above or below. The whole wave is revealed left-to-right via a scroll-
+   linked mask (see ProcessTimeline.jsx), so scrolling "draws" the path. ---- */
+/* padding (not margin) so this space can never collapse with SectionIntro's
+   own margin-bottom above it. */
+.process-wave {
+  padding-top: var(--space-lg);
+}
+
+.process-wave__track {
   position: relative;
-  padding-left: 2.75rem;
+  height: 460px;
 }
 
-.process-timeline__rail {
-  position: absolute;
-  left: 5px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-}
-
-.process-timeline__rail-bg {
+.process-wave__svg-wrap,
+.process-wave__svg {
   position: absolute;
   inset: 0;
-  background: var(--border-soft);
+  width: 100%;
+  height: 100%;
 }
 
-.section--dark .process-timeline__rail-bg,
-.section--brand .process-timeline__rail-bg {
-  background: var(--border-on-dark);
+.process-wave__path {
+  stroke: color-mix(in srgb, var(--brand-primary) 55%, var(--border-soft));
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 17;
+  fill: none;
 }
 
-.process-timeline__rail-fill {
+/* ---- Zero-size anchor pinned exactly on the curve point. Dot and card are
+   each positioned relative to THIS anchor independently (not centered as a
+   combined flex block) so the card's height can never drag the dot off the
+   curve, or drag itself back over the curve/neighbouring text. ---- */
+.process-wave__stop {
   position: absolute;
-  inset: 0;
-  background: var(--gradient-brand);
-  transform-origin: top;
-  transform: scaleY(0);
+  left: var(--stop-left);
+  top: var(--stop-top);
+  width: 0;
+  height: 0;
+  z-index: 1;
 }
 
-.process-timeline__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-lg);
-}
-
-.process-timeline__step {
-  position: relative;
-  display: flex;
-  gap: var(--space-sm);
-  align-items: baseline;
-}
-
-.process-timeline__dot {
+.process-wave__dot {
   position: absolute;
-  left: -2.75rem;
-  top: 0.35rem;
-  width: 12px;
-  height: 12px;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: var(--bg-page);
-  border: 2px solid var(--brand-primary);
+  background: var(--item-accent);
+  border: 4px solid var(--bg-page);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--item-accent) 45%, transparent);
+  z-index: 1;
 }
 
-.section--dark .process-timeline__dot,
-.section--brand .process-timeline__dot {
-  background: var(--c-ink-800);
+.process-wave__card {
+  position: absolute;
+  left: 0;
+  width: 172px;
+  text-align: center;
+  padding: 0.85rem 0.9rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
 
-.process-timeline__num {
+.process-wave__stop.is-top .process-wave__card {
+  bottom: 20px;
+  transform: translateX(-50%);
+}
+
+.process-wave__stop.is-bottom .process-wave__card {
+  top: 20px;
+  transform: translateX(-50%);
+}
+
+.process-wave__stop.is-top:hover .process-wave__card,
+.process-wave__stop.is-bottom:hover .process-wave__card {
+  box-shadow: var(--shadow-lift);
+  border-color: color-mix(in srgb, var(--item-accent) 35%, var(--border-soft));
+}
+
+.process-wave__stop.is-top:hover .process-wave__card {
+  transform: translate(-50%, -3px);
+}
+
+.process-wave__stop.is-bottom:hover .process-wave__card {
+  transform: translate(-50%, 3px);
+}
+
+.process-wave__num {
+  display: block;
   font-size: var(--fs-small);
   font-weight: 700;
-  color: var(--brand-secondary);
-  flex-shrink: 0;
+  color: var(--item-accent);
+  margin-bottom: 0.3rem;
 }
 
-.process-timeline__step h3 {
-  font-size: var(--fs-h4);
-  margin-bottom: 0.35rem;
+.process-wave__card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
 }
 
-.process-timeline__step p {
+.process-wave__card p {
   color: var(--text-muted);
-  max-width: 52ch;
+  font-size: var(--fs-small);
+  line-height: var(--lh-normal);
 }
 
-.section--dark .process-timeline__step p,
-.section--brand .process-timeline__step p {
+.section--dark .process-wave__card p,
+.section--brand .process-wave__card p {
   color: var(--text-muted-on-dark);
+}
+
+/* ---- Below 1024px there isn't room for 168px cards spaced along a wave
+   without overlap — drop the wave entirely for a plain stacked list. ---- */
+@media (max-width: 1024px) {
+  .process-wave__track {
+    height: auto;
+  }
+
+  .process-wave__svg-wrap {
+    display: none;
+  }
+
+  .process-wave__stop {
+    position: static;
+    width: auto;
+    height: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    text-align: left;
+    padding-block: var(--space-sm);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .process-wave__stop:first-child {
+    padding-top: 0;
+  }
+
+  .process-wave__dot {
+    position: static;
+    transform: none;
+    margin-top: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .process-wave__card {
+    position: static;
+    transform: none !important;
+    width: auto;
+    text-align: left;
+    padding: 0;
+    background: none;
+  }
 }

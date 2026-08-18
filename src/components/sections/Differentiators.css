@@ -1,0 +1,21 @@
+.differentiators {
+  overflow: hidden;
+}
+
+.differentiators::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: min(50vw, 640px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--brand-primary) 22%, transparent) 0%, transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.differentiators .container {
+  position: relative;
+  z-index: 1;
+}

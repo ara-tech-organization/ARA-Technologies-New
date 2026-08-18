@@ -1,33 +1,80 @@
 import { useRef } from "react";
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionTemplate } from "framer-motion";
+import { Reveal } from "./Reveal";
+import { redShadeAt } from "../../lib/accents";
+import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
 import "./ProcessTimeline.css";
+
+const WIDTH = 1200;
+const HEIGHT = 200;
+const AMP = 32;
+const MID = HEIGHT / 2;
+const X_MARGIN = 90;
+
+function wavePoints(n) {
+  const usable = WIDTH - X_MARGIN * 2;
+  const step = usable / (n - 1);
+  return Array.from({ length: n }, (_, i) => ({
+    x: X_MARGIN + i * step,
+    y: MID + (i % 2 === 0 ? -AMP : AMP),
+  }));
+}
+
+function wavePath(points) {
+  let d = `M ${points[0].x} ${points[0].y}`;
+  for (let i = 1; i < points.length; i++) {
+    const prev = points[i - 1];
+    const cur = points[i];
+    const cx1 = prev.x + (cur.x - prev.x) / 2;
+    const cx2 = cur.x - (cur.x - prev.x) / 2;
+    d += ` C ${cx1} ${prev.y} ${cx2} ${cur.y} ${cur.x} ${cur.y}`;
+  }
+  return d;
+}
 
 export function ProcessTimeline({ steps }) {
   const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.75", "end 0.4"],
-  });
-  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 24 });
+  const reducedMotion = usePrefersReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
+  const reveal = useTransform(scrollYProgress, [0, 1], [0, 100]);
+  const maskImage = useMotionTemplate`linear-gradient(90deg, #000 ${reveal}%, transparent ${reveal}%)`;
+
+  const points = wavePoints(steps.length);
+  const d = wavePath(points);
 
   return (
-    <div className="process-timeline" ref={ref}>
-      <div className="process-timeline__rail">
-        <div className="process-timeline__rail-bg" />
-        <motion.div className="process-timeline__rail-fill" style={{ scaleY: progress }} />
-      </div>
-      <ol className="process-timeline__list">
+    <div className="process-wave" ref={ref}>
+      <div className="process-wave__track">
+        <motion.div
+          className="process-wave__svg-wrap"
+          style={reducedMotion ? undefined : { WebkitMaskImage: maskImage, maskImage }}
+        >
+          <svg className="process-wave__svg" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" fill="none">
+            <path d={d} className="process-wave__path" />
+          </svg>
+        </motion.div>
+
         {steps.map((step, i) => (
-          <li className="process-timeline__step" key={step.title}>
-            <span className="process-timeline__dot" />
-            <span className="process-timeline__num">{String(i + 1).padStart(2, "0")}</span>
-            <div>
+          <Reveal
+            as="div"
+            key={step.title}
+            delay={i * 0.07}
+            className={`process-wave__stop ${i % 2 === 0 ? "is-top" : "is-bottom"}`}
+            style={{
+              "--item-accent": redShadeAt(i),
+              "--stop-left": `${(points[i].x / WIDTH) * 100}%`,
+              "--stop-top": `${(points[i].y / HEIGHT) * 100}%`,
+            }}
+          >
+            <span className="process-wave__dot" />
+            <div className="process-wave__card">
+              <span className="process-wave__num">{String(i + 1).padStart(2, "0")}</span>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
             </div>
-          </li>
+          </Reveal>
         ))}
-      </ol>
+      </div>
     </div>
   );
 }

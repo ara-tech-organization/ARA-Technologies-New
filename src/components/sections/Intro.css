@@ -1,14 +1,28 @@
+.intro {
+  overflow: hidden;
+}
+
+.intro__ghost-num {
+  top: -4%;
+  left: -1%;
+  font-size: clamp(9rem, 6rem + 12vw, 17rem);
+  --ghost-opacity: 0.045;
+}
+
 .intro__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: var(--space-2xl);
   align-items: center;
 }
 
 .intro__text h2 {
-  font-size: var(--fs-h2);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.1rem);
+  line-height: 1.04;
   margin-block: var(--space-sm);
-  max-width: 18ch;
+  max-width: 16ch;
 }
 
 .intro__text p {
@@ -21,6 +35,18 @@
 .intro__visual {
   position: relative;
   aspect-ratio: 4 / 5;
+  transform: rotate(2deg);
+}
+
+.intro__visual::before {
+  content: "";
+  position: absolute;
+  inset: -18% -14%;
+  z-index: -1;
+  background:
+    radial-gradient(45% 45% at 70% 20%, var(--c-lavender-tint) 0%, transparent 72%),
+    radial-gradient(40% 40% at 15% 85%, var(--c-red-50) 0%, transparent 70%);
+  filter: blur(2px);
 }
 
 .intro__card {

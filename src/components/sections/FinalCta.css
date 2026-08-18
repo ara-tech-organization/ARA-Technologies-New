@@ -1,13 +1,78 @@
+/* ---- Closing statement band: white/paper base (never dark) with a soft
+   brand-tinted gradient wash and three slow-drifting blurred color orbs
+   (red/violet/blue — the ARA mark's accent trio) for a living background
+   rather than a flat panel. Mirrors the hero's own atmosphere motif so the
+   page opens and closes on the same visual idea, just kept light. ---- */
 .final-cta {
-  position: relative;
-  background: var(--c-red-100);
-  color: var(--text-primary);
+  background: linear-gradient(160deg, var(--c-red-50) 0%, var(--bg-page) 45%, var(--c-lavender-tint) 100%);
   overflow: hidden;
   text-align: center;
 }
 
+.final-cta__atmosphere {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.final-cta__atmosphere,
+.final-cta__atmosphere::before,
+.final-cta__atmosphere::after {
+  background-repeat: no-repeat;
+}
+
+.final-cta__atmosphere {
+  background: radial-gradient(32% 46% at 12% 20%, color-mix(in srgb, var(--c-red-400) 20%, transparent) 0%, transparent 70%);
+  filter: blur(20px);
+  animation: final-cta-drift-a 24s ease-in-out infinite;
+}
+
+.final-cta__atmosphere::before,
+.final-cta__atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  filter: blur(20px);
+}
+
+.final-cta__atmosphere::before {
+  background: radial-gradient(28% 42% at 88% 24%, color-mix(in srgb, var(--c-violet-400) 22%, transparent) 0%, transparent 72%);
+  animation: final-cta-drift-b 30s ease-in-out infinite;
+}
+
+.final-cta__atmosphere::after {
+  background: radial-gradient(30% 44% at 50% 92%, color-mix(in srgb, var(--c-blue-400) 20%, transparent) 0%, transparent 72%);
+  animation: final-cta-drift-c 20s ease-in-out infinite;
+}
+
+@keyframes final-cta-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(3%, 4%) scale(1.12); }
+}
+
+@keyframes final-cta-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-4%, 3%) scale(1.1); }
+}
+
+@keyframes final-cta-drift-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(2%, -4%) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-cta__atmosphere,
+  .final-cta__atmosphere::before,
+  .final-cta__atmosphere::after {
+    animation: none;
+  }
+}
+
 .final-cta__content {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;

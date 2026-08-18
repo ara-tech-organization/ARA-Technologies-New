@@ -1,0 +1,27 @@
+.tech-stack-section {
+  overflow: hidden;
+  background: linear-gradient(
+    165deg,
+    var(--c-lavender-tint) 0%,
+    var(--bg-page) 45%,
+    var(--c-blue-tint) 100%
+  );
+}
+
+.tech-stack-section::before {
+  content: "";
+  position: absolute;
+  bottom: -15%;
+  right: -8%;
+  width: min(46vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c-blue-400) 18%, transparent) 0%, transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.tech-stack-section .container {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,438 @@
+.portal-hero-wrapper {
+  position: relative;
+  height: 300vh;
+}
+
+.portal-hero {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 6rem;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+/* ---- Living background: three soft, large blobs (base div + two
+   pseudo-elements) drift, breathe and rotate independently — a genuinely
+   visible moving backdrop across most of the hero, not a corner accent,
+   while staying soft/blurred brand-red + pastel rather than a hard color
+   block. ---- */
+.portal-hero__atmosphere {
+  position: absolute;
+  inset: -15%;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.portal-hero__atmosphere,
+.portal-hero__atmosphere::before,
+.portal-hero__atmosphere::after {
+  background-repeat: no-repeat;
+  filter: blur(2px);
+}
+
+.portal-hero__atmosphere {
+  background: radial-gradient(56% 50% at 78% 22%, var(--c-red-100) 0%, transparent 74%);
+  animation: portal-atmosphere-a 17s ease-in-out infinite;
+}
+
+.portal-hero__atmosphere::before,
+.portal-hero__atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.portal-hero__atmosphere::before {
+  background: radial-gradient(50% 46% at 14% 84%, var(--c-lavender-tint) 0%, transparent 76%);
+  animation: portal-atmosphere-b 21s ease-in-out infinite;
+}
+
+.portal-hero__atmosphere::after {
+  background: radial-gradient(44% 40% at 34% 4%, var(--c-blue-tint) 0%, transparent 74%);
+  animation: portal-atmosphere-c 14s ease-in-out infinite;
+}
+
+/* ---- Translucent floating spheres — soft blurred circles with a faint
+   highlight, drifting up/down very slowly, echoing the glass spheres in
+   hero.png without competing with it. ---- */
+.portal-hero__sphere {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.95) 0%, transparent 40%),
+    radial-gradient(circle at 68% 74%, color-mix(in srgb, var(--brand-primary) 55%, transparent) 0%, transparent 55%),
+    color-mix(in srgb, var(--brand-primary) 16%, white 84%);
+  box-shadow:
+    inset 0 0 18px rgba(255, 255, 255, 0.8),
+    0 8px 20px rgba(156, 20, 24, 0.18);
+}
+
+.portal-hero__sphere--a {
+  left: 7%;
+  top: 22%;
+  width: 4.4vw;
+  min-width: 44px;
+  max-width: 72px;
+  aspect-ratio: 1;
+  animation: portal-sphere-float-a 12s ease-in-out infinite;
+}
+
+.portal-hero__sphere--b {
+  right: 12%;
+  top: 60%;
+  width: 3.2vw;
+  min-width: 32px;
+  max-width: 52px;
+  aspect-ratio: 1;
+  animation: portal-sphere-float-b 15s ease-in-out infinite;
+}
+
+.portal-hero__sphere--c {
+  left: 20%;
+  top: 68%;
+  width: 2.2vw;
+  min-width: 22px;
+  max-width: 36px;
+  aspect-ratio: 1;
+  animation: portal-sphere-float-c 10s ease-in-out infinite;
+}
+
+@keyframes portal-sphere-float-a {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-16px) scale(1.05); }
+}
+
+@keyframes portal-sphere-float-b {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(14px); }
+}
+
+@keyframes portal-sphere-float-c {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ---- Small floating parrot mark: the existing ARA logo cropped to just
+   the bird (object-position shift inside a round, overflow-hidden frame —
+   no new asset), sitting on a slow-rotating soft glow standing in for a
+   subtle looping background motion since no video asset exists yet. ---- */
+.portal-hero__mark {
+  position: absolute;
+  left: 6%;
+  bottom: 10%;
+  z-index: 1;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.portal-hero__mark-glow {
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    color-mix(in srgb, var(--brand-primary) 22%, transparent) 0deg,
+    transparent 110deg,
+    var(--c-lavender-tint) 220deg,
+    transparent 320deg
+  );
+  filter: blur(14px);
+  animation: portal-mark-spin 16s linear infinite;
+}
+
+.portal-hero__mark-badge {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--border-soft);
+}
+
+.portal-hero__mark-badge img {
+  position: absolute;
+  width: 290px;
+  max-width: none;
+  height: auto;
+  left: -8px;
+  top: 1px;
+}
+
+@keyframes portal-mark-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-hero__mark-glow {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .portal-hero__mark {
+    width: 60px;
+    height: 60px;
+    left: 4%;
+    bottom: 6%;
+  }
+
+  .portal-hero__mark-badge img {
+    width: 207px;
+    left: -6px;
+    top: 1px;
+  }
+}
+
+/* ---- Tiny drifting particles — small dots that fade in/out and rise very
+   slowly, for a faint "tech dust" sense of depth without ever demanding
+   attention. ---- */
+.portal-hero__particle {
+  position: absolute;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--brand-primary) 55%, transparent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.portal-hero__particle:nth-of-type(1) { left: 24%; top: 32%; animation: portal-particle-drift 9s ease-in-out infinite; }
+.portal-hero__particle:nth-of-type(2) { left: 66%; top: 14%; width: 5px; height: 5px; animation: portal-particle-drift 11s ease-in-out 1.5s infinite; }
+.portal-hero__particle:nth-of-type(3) { left: 15%; top: 52%; width: 8px; height: 8px; animation: portal-particle-drift 13s ease-in-out 3s infinite; }
+.portal-hero__particle:nth-of-type(4) { left: 84%; top: 38%; width: 5px; height: 5px; animation: portal-particle-drift 10s ease-in-out 0.8s infinite; }
+
+@keyframes portal-particle-drift {
+  0%, 100% { transform: translateY(0); opacity: 0.35; }
+  50% { transform: translateY(-22px); opacity: 0.55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-hero__sphere,
+  .portal-hero__particle {
+    animation: none;
+  }
+}
+
+@keyframes portal-atmosphere-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6%, 7%) scale(1.14); }
+}
+
+@keyframes portal-atmosphere-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(7%, -6%) scale(1.16); }
+}
+
+@keyframes portal-atmosphere-c {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-6%, -5%) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-hero__atmosphere,
+  .portal-hero__atmosphere::before,
+  .portal-hero__atmosphere::after {
+    animation: none;
+  }
+}
+
+/* ---- The laptop opens centered and dominant (position:absolute, its own
+   layer) so it can visually own the first frame; content sits in normal
+   flow on the left, starting invisible, so there's no overlap conflict
+   while the laptop hasn't moved yet. ---- */
+.portal-hero__layout {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.portal-hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  width: min(44%, 540px);
+  padding-top: clamp(1.5rem, 6vh, 4rem);
+}
+
+.portal-hero__eyebrow {
+  margin-bottom: var(--space-2xs);
+}
+
+.portal-hero__headline {
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  max-width: 15ch;
+}
+
+.portal-hero__body {
+  max-width: 46ch;
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+}
+
+.portal-hero__actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.portal-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-2xs);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--border-soft);
+}
+
+.portal-hero__laptop-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: min(58vw, 820px);
+  will-change: transform;
+}
+
+.portal-hero__laptop-inner {
+  position: relative;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.portal-hero__laptop-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.portal-hero__laptop-shadow {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 2%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(12, 7, 8, 0.35) 0%, transparent 72%);
+  filter: blur(20px);
+  z-index: -1;
+}
+
+.portal-hero__scroll-cue {
+  position: absolute;
+  bottom: var(--space-md);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 42px;
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-pill);
+  z-index: 2;
+}
+
+.portal-hero__scroll-cue span {
+  display: block;
+  width: 4px;
+  height: 8px;
+  margin: 6px auto 0;
+  border-radius: 2px;
+  background: var(--brand-primary);
+  animation: portal-scroll-cue 1.8s ease-in-out infinite;
+}
+
+@keyframes portal-scroll-cue {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* ---- Reduced-motion / static fallback: plain two-column layout, no pin,
+   no scroll-linked transforms, content fully visible immediately. ---- */
+.portal-hero--static {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
+  height: auto;
+  display: flex;
+  align-items: center;
+  padding-block: 8rem var(--space-2xl);
+}
+
+.portal-hero__static-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.portal-hero__static-grid .portal-hero__content {
+  width: auto;
+}
+
+.portal-hero__laptop-static img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1100px) {
+  .portal-hero__laptop-slot {
+    width: min(66vw, 620px);
+  }
+}
+
+/* ---- Below 900px the scroll-pinned mechanism isn't used at all (see
+   PortalHero.jsx) — there isn't enough width to hold a dominant centered
+   laptop beside the full hero copy without one covering the other, and the
+   pinned frame's fixed height can't grow to fit the copy if it did stack.
+   Both the reduced-motion fallback and mobile render the same plain
+   .portal-hero--static layout instead, so this only needs to make that
+   layout read well narrow. ---- */
+@media (max-width: 900px) {
+  .portal-hero--static {
+    padding-block: 7rem var(--space-xl);
+  }
+
+  .portal-hero__headline {
+    font-size: clamp(2rem, 1.6rem + 3vw, 2.8rem);
+    max-width: 12ch;
+  }
+
+  .portal-hero__static-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .portal-hero__laptop-static {
+    order: -1;
+    max-width: 420px;
+    margin-inline: auto;
+    width: 100%;
+  }
+}

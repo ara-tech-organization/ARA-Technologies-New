@@ -1,5 +1,6 @@
 import { SectionIntro } from "../ui/SectionIntro";
 import { TechStackGrid } from "../ui/TechStackGrid";
+import "./TechStackSection.css";
 
 export function TechStackSection({ eyebrow, h2, body, groups }) {
   return (

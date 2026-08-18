@@ -5,6 +5,7 @@ import "./FinalCta.css";
 export function FinalCta({ heading, body, primaryCta, secondaryCta }) {
   return (
     <section className="section final-cta">
+      <div className="final-cta__atmosphere" aria-hidden="true" />
       <div className="container final-cta__content">
         <Reveal as="h2">{heading}</Reveal>
         {body && (

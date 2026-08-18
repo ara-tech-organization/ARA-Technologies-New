@@ -3,6 +3,25 @@
   border-bottom: 1px solid var(--border-soft);
 }
 
+/* ---- Physical overlap: rises up and covers the tail of the pinned portal
+   hero rather than a plain cut/fade. Negative margin pulls it into the
+   hero's sticky frame; flat top edge + upward shadow + opaque bg sell the
+   "foreground panel sliding over" depth without a card-like rounded lip. ---- */
+.trust-bar--overlap {
+  position: relative;
+  z-index: 5;
+  margin-top: -28px;
+  background: var(--bg-page);
+  border-bottom: none;
+  box-shadow: 0 -24px 48px rgba(12, 7, 8, 0.12);
+}
+
+@media (max-width: 900px) {
+  .trust-bar--overlap {
+    margin-top: -16px;
+  }
+}
+
 .trust-bar__label {
   margin-bottom: var(--space-sm);
 }

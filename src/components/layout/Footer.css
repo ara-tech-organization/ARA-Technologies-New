@@ -1,12 +1,13 @@
 .site-footer {
   background: var(--gradient-dark);
   color: var(--text-on-dark);
-  padding-block: var(--space-2xl) var(--space-lg);
+  padding-block: var(--space-xl) var(--space-lg);
 }
 
 .site-footer__top {
   display: grid;
   grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+  align-items: start;
   gap: var(--space-xl);
   padding-bottom: var(--space-xl);
   border-bottom: 1px solid var(--border-on-dark);
@@ -51,6 +52,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .site-footer__column a {

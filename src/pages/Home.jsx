@@ -1,6 +1,6 @@
 import { PageMeta } from "../components/layout/PageMeta";
 import { buildFaqSchema } from "../lib/schema";
-import { EduconnectHero } from "../components/sections/EduconnectHero";
+import { PortalHero } from "../components/sections/PortalHero";
 import { TrustBar } from "../components/sections/TrustBar";
 import { Intro } from "../components/sections/Intro";
 import { ServiceMap } from "../components/sections/ServiceMap";
@@ -12,6 +12,7 @@ import { FaqSection } from "../components/sections/FaqSection";
 import { FinalCta } from "../components/sections/FinalCta";
 import {
   homeSeo,
+  homeHero,
   homeIntro,
   homeServiceMap,
   homeDifferentiators,
@@ -21,7 +22,6 @@ import {
   homeFaqs,
   homeFinalCta,
 } from "../data/home";
-import { educonnectHero } from "../data/educonnect";
 
 export default function Home() {
   return (
@@ -33,9 +33,9 @@ export default function Home() {
         schema={buildFaqSchema(homeFaqs.items)}
       />
 
-      <EduconnectHero {...educonnectHero} />
+      <PortalHero hero={homeHero} />
 
-      <TrustBar />
+      <TrustBar overlap />
 
       <Intro eyebrow={homeIntro.eyebrow} h2={homeIntro.h2} body={homeIntro.body} cta={homeIntro.cta} />
 

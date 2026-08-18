@@ -103,7 +103,7 @@ button:focus-visible,
 }
 
 ::selection {
-  background: var(--c-violet-300);
+  background: color-mix(in srgb, var(--brand-primary) 35%, transparent);
   color: var(--c-ink-900);
 }
 

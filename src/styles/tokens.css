@@ -43,6 +43,12 @@
   --c-muted: #756463;
   --c-muted-on-dark: #c9a8a7;
 
+  /* Pastel atmosphere tints — for background glows/section washes only,
+     never as dominant fills. Lavender/blue derived from the existing
+     violet/blue scales at very low saturation; blush reuses --c-red-50/100. */
+  --c-lavender-tint: #f3effc;
+  --c-blue-tint: #eef6fd;
+
   /* ---- Semantic tokens ---- */
   --bg-page: var(--c-paper);
   --bg-surface: var(--c-white);
