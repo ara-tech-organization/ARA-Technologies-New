@@ -26,13 +26,11 @@ function useRevealMotion(scrollYProgress, from, to) {
 // Decorative-only, aria-hidden: a few translucent floating spheres and faint
 // drifting particles — a minimal, slow-moving technology atmosphere behind
 // the laptop, all CSS transform/opacity so it stays GPU-cheap (no images, no
-// WebGL). The earlier orbital rings were removed per feedback.
+// WebGL). The earlier orbital rings and floating spheres were removed per
+// feedback.
 function AtmosphereExtras() {
   return (
     <>
-      <span className="portal-hero__sphere portal-hero__sphere--a" aria-hidden="true" />
-      <span className="portal-hero__sphere portal-hero__sphere--b" aria-hidden="true" />
-      <span className="portal-hero__sphere portal-hero__sphere--c" aria-hidden="true" />
       <span className="portal-hero__particle" aria-hidden="true" />
       <span className="portal-hero__particle" aria-hidden="true" />
       <span className="portal-hero__particle" aria-hidden="true" />
