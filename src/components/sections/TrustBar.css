@@ -3,17 +3,17 @@
   border-bottom: 1px solid var(--border-soft);
 }
 
-/* ---- Physical overlap: rises up and covers the tail of the pinned portal
-   hero rather than a plain cut/fade. Negative margin pulls it into the
-   hero's sticky frame; flat top edge + upward shadow + opaque bg sell the
-   "foreground panel sliding over" depth without a card-like rounded lip. ---- */
+/* ---- Physical overlap: rises up and covers the tail of the hero rather
+   than a plain cut/fade. Negative margin pulls it up; flat top edge +
+   opaque bg sell the "foreground panel sliding over" depth without a
+   card-like rounded lip. No shadow here -- it read as a visible diagonal
+   line/shape cast into the hero above rather than a soft lift. ---- */
 .trust-bar--overlap {
   position: relative;
   z-index: 5;
   margin-top: -28px;
-  background: var(--bg-page);
+  background: var(--c-red-50);
   border-bottom: none;
-  box-shadow: 0 -24px 48px rgba(12, 7, 8, 0.12);
 }
 
 @media (max-width: 900px) {
@@ -24,6 +24,7 @@
 
 .trust-bar__label {
   margin-bottom: var(--space-sm);
+  text-align: center;
 }
 
 .trust-bar__label span {
@@ -31,4 +32,13 @@
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+/* Marquee.css fades the first/last items to transparent via a mask so the
+   scrolling row doesn't cut off hard at the edges -- scoped off here only
+   (not in Marquee.css itself, which ProjectsHero also uses) since it read
+   as an unwanted overlay on this row. */
+.trust-bar .marquee {
+  -webkit-mask-image: none;
+  mask-image: none;
 }

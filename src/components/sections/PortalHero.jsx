@@ -1,69 +1,110 @@
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Button } from "../ui/Button";
 import { StatBlock } from "../ui/StatBlock";
-import { trustStats } from "../../data/brand";
+import { trustStats, brand } from "../../data/brand";
 import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
 import { useIsDesktop } from "../../lib/useIsDesktop";
-import { HeroScene3D } from "./HeroScene3D";
-import birdImg from "../../assets/ara-bird.png";
+import { useTypewriter } from "../../lib/useTypewriter";
+import { HeroVideo } from "./HeroVideo";
+import heroVideoSrc from "./HeroVideo.mp4";
 import "./PortalHero.css";
 
-// "The bird enters the digital world": a real WebGL stage (see
-// HeroScene3D.jsx) fills the whole hero as a full-bleed backdrop -- layered
-// particle dust and the bird in continuous flight, looping above and around
-// the centered copy rather than sharing a boxed-off column with it. The
-// copy itself reveals progressively -- eyebrow, a word-by-word headline,
-// body, actions, then the trust stats. Scrolling past the hero recedes the
-// HTML content with a soft parallax/fade and feeds the same scroll progress
-// into the 3D scene, no scroll-jacking.
+// The video is the whole hero background (not boxed into a column); the
+// copy sits on top of it, aligned left, with a faint light wash over the
+// whole video (see .portal-hero__wash) for a touch of separation without
+// going back to a directional scrim. On desktop the headline types itself
+// out character by character (see useTypewriter) instead of just fading
+// in, and the video isn't playing on its own -- horizontal mouse movement
+// scrubs it like a timeline (see HeroVideo.jsx). Reduced motion / mobile
+// drop both: the full headline is visible immediately and the video just
+// autoplays a quiet loop (muted, no scrub) instead of tracking the
+// pointer.
 const EASE = [0.16, 1, 0.3, 1];
-const HEADLINE_STAGGER = 0.045;
 
-const headlineContainer = {
-  hidden: {},
-  visible: { transition: { staggerChildren: HEADLINE_STAGGER, delayChildren: 0.95 } },
-};
+// Splits the headline into a black lead-in and a red accent phrase, e.g.
+// "Transforming Businesses in Thanjavur with AI-Driven Technology" ->
+// black up to "AI-Driven", red from there on. Works against a partial
+// (still-typing) string too -- indexOf just won't match until the whole
+// marker word has been typed, so it reads as black-then-red as it types
+// rather than needing the full string up front.
+const HEADLINE_ACCENT_MARKER = "AI-Driven";
 
-const wordVariant = {
-  hidden: { opacity: 0, y: 22, filter: "blur(8px)" },
-  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.65, ease: EASE } },
-};
+function TwoToneHeadline({ text }) {
+  const markerIndex = text.indexOf(HEADLINE_ACCENT_MARKER);
+  if (markerIndex === -1) return text;
 
-function Headline({ text }) {
-  const words = text.split(" ");
   return (
-    <motion.h1 className="portal-hero__headline" variants={headlineContainer} initial="hidden" animate="visible">
-      {words.map((word, i) => (
-        <span className="portal-hero__word" key={`${word}-${i}`}>
-          <motion.span className="portal-hero__word-inner" variants={wordVariant}>
-            {word}
-          </motion.span>
-        </span>
-      ))}
-    </motion.h1>
+    <>
+      {text.slice(0, markerIndex)}
+      <span className="portal-hero__headline-accent">{text.slice(markerIndex)}</span>
+    </>
   );
 }
 
-// Shared by the reduced-motion fallback and mobile: the bird sits above a
-// plain, non-choreographed content column with the full copy visible from
-// the start. Mobile drops the cinematic entrance and cursor-tilt entirely --
-// there's no pointer to react to, and the flight-in only reads well with the
-// screen-width of travel a desktop viewport gives it.
+function Pills({ hero }) {
+  return (
+    <div className="portal-hero__pills">
+      {hero.primaryCta && (
+        <PillLink cta={hero.primaryCta} variant="primary" dataCursor="Call" />
+      )}
+      {hero.secondaryCta && (
+        <PillLink cta={hero.secondaryCta} variant="outline" dataCursor="Chat" />
+      )}
+    </div>
+  );
+}
+
+function resolveHref(type) {
+  if (type === "phone") return brand.phoneHref;
+  if (type === "whatsapp") return brand.whatsappHref;
+  return undefined;
+}
+
+function PillLink({ cta, variant, dataCursor }) {
+  const className = `portal-hero__pill portal-hero__pill--${variant}`;
+
+  if (cta.to) {
+    return (
+      <Link to={cta.to} className={className} data-cursor={dataCursor}>
+        {cta.label}
+      </Link>
+    );
+  }
+
+  const href = resolveHref(cta.type);
+  return (
+    <a
+      href={href}
+      target={cta.type === "whatsapp" ? "_blank" : undefined}
+      rel={cta.type === "whatsapp" ? "noreferrer" : undefined}
+      className={className}
+      data-cursor={dataCursor}
+    >
+      {cta.label}
+    </a>
+  );
+}
+
+// Shared by the reduced-motion fallback and mobile: full copy visible from
+// the start, video autoplaying a quiet loop instead of scrubbing.
 function StaticHero({ hero, animated }) {
   const initial = animated ? { opacity: 0, y: 18 } : false;
   return (
     <section className="portal-hero portal-hero--static">
-      <div className="portal-hero__atmosphere" aria-hidden="true" />
-      <div className="container portal-hero__static-grid">
-        <motion.div
-          className="portal-hero__bird-static"
-          initial={animated ? { opacity: 0, y: -24, scale: 0.9 } : false}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.7 }}
-        >
-          <img src={birdImg} alt="" aria-hidden="true" width={440} height={726} />
-        </motion.div>
+      <video
+        className="portal-hero__video"
+        src={heroVideoSrc}
+        muted
+        playsInline
+        autoPlay={animated}
+        loop={animated}
+        preload="auto"
+        aria-hidden="true"
+      />
+      <div className="portal-hero__wash" aria-hidden="true" />
+
+      <div className="container">
         <motion.div
           className="portal-hero__content"
           initial={initial}
@@ -71,12 +112,11 @@ function StaticHero({ hero, animated }) {
           transition={{ duration: 0.6, delay: 0.15 }}
         >
           <span className="eyebrow portal-hero__eyebrow">{hero.eyebrow}</span>
-          <h1 className="portal-hero__headline portal-hero__headline--static">{hero.h1}</h1>
+          <h1 className="portal-hero__headline">
+            <TwoToneHeadline text={hero.h1} />
+          </h1>
           <p className="portal-hero__body">{hero.body}</p>
-          <div className="portal-hero__actions">
-            {hero.primaryCta && <Button {...hero.primaryCta} variant="primary" data-cursor="Call" />}
-            {hero.secondaryCta && <Button {...hero.secondaryCta} variant="outline" data-cursor="Chat" />}
-          </div>
+          <Pills hero={hero} />
           <div className="portal-hero__stats">
             {trustStats.map((s) => (
               <StatBlock key={s.label} value={s.value} suffix={s.suffix} label={s.label} />
@@ -106,54 +146,55 @@ export function PortalHero({ hero }) {
 function HeroDesktop({ hero }) {
   const wrapperRef = useRef(null);
   const { scrollYProgress } = useScroll({ target: wrapperRef, offset: ["start start", "end start"] });
+  const { displayed, done } = useTypewriter(hero.h1);
 
   const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.45]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -26]);
-  const contentX = useTransform(scrollYProgress, [0, 1], [0, -18]);
 
   return (
     <section className="portal-hero-wrapper" ref={wrapperRef}>
       <motion.div className="portal-hero" style={{ opacity: heroOpacity }}>
-        <div className="portal-hero__atmosphere" aria-hidden="true" />
-        <HeroScene3D scrollValue={() => scrollYProgress.get()} />
+        <HeroVideo className="portal-hero__video" />
+        <div className="portal-hero__wash" aria-hidden="true" />
 
-        <div className="container portal-hero__layout">
-          <motion.div className="portal-hero__content" style={{ x: contentX, y: contentY }}>
+        <div className="container">
+          <motion.div className="portal-hero__content" style={{ y: contentY }}>
             <motion.span
               className="eyebrow portal-hero__eyebrow"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5, ease: EASE }}
+              transition={{ duration: 0.5, delay: 0.2, ease: EASE }}
             >
               {hero.eyebrow}
             </motion.span>
 
-            <Headline text={hero.h1} />
+            <h1 className="portal-hero__headline">
+              <TwoToneHeadline text={displayed} />
+              {!done && <span className="portal-hero__cursor" aria-hidden="true" />}
+            </h1>
 
             <motion.p
               className="portal-hero__body"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.35, ease: EASE }}
+              transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
             >
               {hero.body}
             </motion.p>
 
             <motion.div
-              className="portal-hero__actions"
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.5, ease: EASE }}
+              transition={{ duration: 0.4, delay: 0.4, ease: "easeOut" }}
             >
-              {hero.primaryCta && <Button {...hero.primaryCta} variant="primary" data-cursor="Call" />}
-              {hero.secondaryCta && <Button {...hero.secondaryCta} variant="outline" data-cursor="Chat" />}
+              <Pills hero={hero} />
             </motion.div>
 
             <motion.div
               className="portal-hero__stats"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.65, ease: EASE }}
+              transition={{ duration: 0.6, delay: 0.65, ease: EASE }}
             >
               {trustStats.map((s) => (
                 <StatBlock key={s.label} value={s.value} suffix={s.suffix} label={s.label} />
