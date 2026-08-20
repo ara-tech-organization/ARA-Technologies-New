@@ -5,6 +5,15 @@ import "./CursorSpotlight.css";
 
 const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
 
+function CursorLaptopIcon() {
+  return (
+    <svg className="cursor-spotlight__laptop" width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="5" y="5" width="14" height="10" rx="1.4" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M2.5 18.5h19l-1.6 2.2a1.6 1.6 0 0 1-1.3.7H5.4a1.6 1.6 0 0 1-1.3-.7L2.5 18.5Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function useFinePointer() {
   const [fine, setFine] = useState(() => typeof window !== "undefined" && window.matchMedia(FINE_POINTER_QUERY).matches);
 
@@ -69,7 +78,9 @@ export function CursorSpotlight() {
       style={{ transform }}
       aria-hidden="true"
     >
-      <span className="cursor-spotlight__dot" />
+      <span className="cursor-spotlight__icon">
+        <CursorLaptopIcon />
+      </span>
       <span className="cursor-spotlight__ring" />
       <span className="cursor-spotlight__label">{label}</span>
     </motion.div>

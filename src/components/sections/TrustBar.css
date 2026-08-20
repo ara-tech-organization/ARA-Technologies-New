@@ -12,7 +12,7 @@
   position: relative;
   z-index: 5;
   margin-top: -28px;
-  background: var(--c-red-50);
+  background: var(--brand-primary);
   border-bottom: none;
 }
 
@@ -41,4 +41,22 @@
 .trust-bar .marquee {
   -webkit-mask-image: none;
   mask-image: none;
+}
+
+/* --trust-bar--overlap sits on a solid brand-red background, so the
+   default muted-gray marquee text (tuned for a light bg) reads as
+   near-invisible here -- switch to white, scoped to this section only. */
+.trust-bar--overlap .trust-bar__label span {
+  color: var(--c-white);
+  opacity: 0.85;
+}
+
+.trust-bar--overlap .marquee__item {
+  color: var(--c-white);
+  opacity: 0.8;
+}
+
+.trust-bar--overlap .marquee__item:hover {
+  opacity: 1;
+  color: var(--c-white);
 }

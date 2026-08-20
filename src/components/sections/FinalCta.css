@@ -72,13 +72,16 @@
 
 /* ---- The returning bird: small, quiet, tucked into a corner rather than
    dominating the frame -- the environment has calmed down by this point in
-   the page, so its re-entrance is a settle, not a second flight-in. ---- */
+   the page, so its re-entrance is a settle, not a second flight-in. Kept
+   absolutely positioned (out of flow) so its tall aspect ratio never grows
+   the section's height -- only .final-cta__content's reserved left padding
+   (below) makes room for it so the text still balances against its width. ---- */
 .final-cta__bird {
   position: absolute;
-  right: clamp(1rem, 6vw, 6rem);
+  left: 0;
   bottom: 0;
   z-index: 0;
-  width: min(16vw, 170px);
+  width: min(20vw, 260px);
   opacity: 0.9;
   filter: saturate(0.82);
   pointer-events: none;
@@ -103,15 +106,6 @@
   }
 }
 
-@media (max-width: 900px) {
-  .final-cta__bird {
-    position: static;
-    width: 96px;
-    margin: 0 auto var(--space-sm);
-    opacity: 1;
-  }
-}
-
 .final-cta__content {
   position: relative;
   z-index: 1;
@@ -121,6 +115,7 @@
   gap: var(--space-sm);
   max-width: 760px;
   margin-inline: auto;
+  padding-left: calc(min(20vw, 260px) + var(--space-xl));
 }
 
 .final-cta__content h2 {
@@ -140,4 +135,17 @@
   margin-top: var(--space-sm);
   flex-wrap: wrap;
   justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .final-cta__bird {
+    position: static;
+    width: 96px;
+    margin: 0 auto var(--space-sm);
+    opacity: 1;
+  }
+
+  .final-cta__content {
+    padding-left: 0;
+  }
 }

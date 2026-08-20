@@ -37,6 +37,12 @@ export const homeServiceMap = {
       tag: "Enterprise",
       body:
         "As a dedicated software development company in Thanjavur, we build scalable, secure, and intelligent custom software tailored to your exact business processes including ERP systems, CRM platforms, and SaaS products. Every solution is engineered with automation baked in, so your software doesn't just run your business, it actively makes it more efficient.",
+      bullets: [
+        "ERP & CRM systems built around your workflows",
+        "SaaS products, scalable and subscription-ready",
+        "Automation baked in from day one",
+        "Secure, enterprise-grade architecture",
+      ],
       to: "/software-development",
     },
     {
@@ -45,6 +51,12 @@ export const homeServiceMap = {
       tag: "iOS & Android",
       body:
         "We're a mobile app development company that builds high-performance Android, iOS, and cross-platform apps using Flutter and React Native. From concept to App Store launch, we focus on clean design, smooth performance, and an experience your users will actually enjoy.",
+      bullets: [
+        "Native Android & iOS performance",
+        "Flutter & React Native, one codebase for both",
+        "Clean design, smooth day-to-day UX",
+        "Full App Store & Play Store launch support",
+      ],
       to: "/mobile-app-development",
     },
     {
@@ -53,6 +65,12 @@ export const homeServiceMap = {
       tag: "Conversion-Focused",
       body:
         "Your website is often the first impression your business makes — we make sure it counts. As a website development company focused on conversions, we build modern, responsive business websites, e-commerce stores, and landing pages designed to turn visitors into customers, not just page views.",
+      bullets: [
+        "Responsive business websites",
+        "E-commerce stores built to sell",
+        "Landing pages optimized for conversions",
+        "SEO-friendly from the ground up",
+      ],
       to: "/website-development",
     },
     {
@@ -61,6 +79,12 @@ export const homeServiceMap = {
       tag: "Core USP",
       body:
         "This is where we go beyond typical development. As an AI automation company, we integrate AI chatbots, workflow automation, and predictive analytics directly into your operations, cutting down manual work, reducing errors, and freeing your team to focus on growth instead of repetitive tasks.",
+      bullets: [
+        "AI chatbots for customer support",
+        "Workflow automation, less manual work",
+        "Predictive analytics for smarter decisions",
+        "Fewer errors, faster operations",
+      ],
       to: "/ai-automation",
     },
   ],

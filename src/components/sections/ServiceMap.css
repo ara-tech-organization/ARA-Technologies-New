@@ -1,90 +1,13 @@
-.service-map__grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-lg);
-}
+/* Layout/interaction styling lives in ServiceIndex.css (and
+   ServiceSelector.css for the mobile fallback it renders) -- this
+   component just supplies the section wrapper and intro heading. */
 
-.service-map__card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-  transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
-}
-
-.service-map__card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--item-accent) 35%, var(--border-soft));
-  box-shadow: var(--shadow-lift);
-}
-
-.service-map__card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--space-sm);
-}
-
-.service-map__card-index {
-  font-size: var(--fs-small);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--item-accent);
-}
-
-.service-map__tag {
-  display: inline-flex;
-  font-size: var(--fs-label);
-  font-weight: 600;
-  color: var(--item-accent);
-  border: 1px solid color-mix(in srgb, var(--item-accent) 35%, var(--border-soft));
-  background: color-mix(in srgb, var(--item-accent) 8%, transparent);
-  padding: 0.3rem 0.7rem;
-  border-radius: var(--radius-pill);
-  white-space: nowrap;
-}
-
-.service-map__card-title {
-  font-size: var(--fs-h3);
-  font-weight: 700;
-  margin-bottom: 0.6rem;
-}
-
-.service-map__card-body {
-  color: var(--text-muted);
-  margin-bottom: var(--space-md);
-  flex-grow: 1;
-}
-
-.service-map__card-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  width: fit-content;
-}
-
-.service-map__card-cta svg {
-  color: var(--item-accent);
-  transition: transform 0.3s var(--ease-out);
-}
-
-.service-map__card:hover .service-map__card-cta svg {
-  transform: translate(3px, -3px);
-}
-
-.service-map__card-link {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-@media (max-width: 900px) {
-  .service-map__grid {
-    grid-template-columns: 1fr;
-  }
+/* .section sets overflow-x:hidden globally, which the CSS spec coerces into
+   overflow-y:auto (mismatched axes can't have one stay "visible"). That
+   turns this section into its own scroll container, which breaks
+   position:sticky for the pinned rail+panel in ServiceIndex -- it never
+   pins, it just scrolls off with the rest of the tall track. Opt this
+   section back out since it no longer needs the horizontal clip. */
+.service-map {
+  overflow: visible;
 }

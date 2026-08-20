@@ -3,7 +3,7 @@ import { Reveal } from "../ui/Reveal";
 import { Button } from "../ui/Button";
 import { useParallax } from "../../lib/useParallax";
 import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
-import birdSilhouette from "../../assets/ara-bird-silhouette.png";
+import aboutImg from "../../assets/About.png";
 import "./Intro.css";
 
 // Intro is the hero's handoff partner: as the hero recedes (see
@@ -11,12 +11,6 @@ import "./Intro.css";
 // the counter-move. It's tied to this section's own scroll progress (not
 // the hero's) so the motion completes as the section settles into view and
 // ordinary vertical scrolling continues after.
-//
-// Signature moment 02: a huge, near-invisible bird silhouette drifts in from
-// off-screen behind the copy as the section scrolls into view -- the bird
-// "crossing the screen" to introduce the brand philosophy, kept as a quiet
-// watermark (see the site's existing .ghost-num motif) so it never competes
-// with the actual text.
 export function Intro({ eyebrow, h2, body, cta }) {
   const [ref, pos] = useParallax();
   const reducedMotion = usePrefersReducedMotion();
@@ -24,20 +18,9 @@ export function Intro({ eyebrow, h2, body, cta }) {
 
   const visualX = useTransform(scrollYProgress, [0, 1], [180, 0]);
   const visualOpacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const ghostX = useTransform(scrollYProgress, [0, 1], [-120, 0]);
-  const ghostOpacity = useTransform(scrollYProgress, [0, 1], [0, 0.06]);
 
   return (
     <section className="section intro" ref={ref}>
-      {!reducedMotion && (
-        <motion.img
-          className="intro__bird-ghost"
-          src={birdSilhouette}
-          alt=""
-          aria-hidden="true"
-          style={{ x: ghostX, opacity: ghostOpacity }}
-        />
-      )}
       <div className="container intro__grid">
         <div className="intro__text">
           <Reveal className="eyebrow">{eyebrow}</Reveal>
@@ -62,12 +45,7 @@ export function Intro({ eyebrow, h2, body, cta }) {
             className="intro__card"
             style={{ transform: `rotate(-3deg) translate(${pos.x * 8}px, ${pos.y * 8}px)` }}
           >
-            <div className="intro__card-grid">
-              {Array.from({ length: 24 }).map((_, i) => (
-                <span key={i} style={{ animationDelay: `${(i % 6) * 0.15}s` }} />
-              ))}
-            </div>
-            <div className="intro__card-line" />
+            <img className="intro__card-img" src={aboutImg} alt="" />
           </div>
           <div
             className="intro__badge intro__badge--a"

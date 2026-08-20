@@ -14,20 +14,31 @@
   opacity: 1;
 }
 
-.cursor-spotlight__dot {
+.cursor-spotlight__icon {
   position: absolute;
   top: 0;
   left: 0;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--brand-primary);
-  opacity: 0.75;
+  width: 30px;
+  height: 30px;
+  color: var(--brand-primary);
+  opacity: 0.85;
   transform: translate(-50%, -50%) scale(1);
+  transform-origin: center;
   transition: transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
 }
 
-.cursor-spotlight.is-hovering .cursor-spotlight__dot {
+/* The site-wide `svg { max-width: 100% }` reset resolves against this
+   span's own width -- which is itself only defined by the svg's size --
+   so the two fight and the icon collapses to 0 width. Give the svg an
+   explicit size and drop the cap so it renders at its intended 22px. */
+.cursor-spotlight__laptop {
+  display: block;
+  width: 30px;
+  height: 30px;
+  max-width: none;
+}
+
+.cursor-spotlight.is-hovering .cursor-spotlight__icon {
   transform: translate(-50%, -50%) scale(0);
   opacity: 0;
 }

@@ -9,11 +9,7 @@
   align-items: center;
   overflow: hidden;
   padding-block: 6rem;
-  /* #e5e5e4 is sampled directly from the video's own background pixels
-     (not the design system's --bg-page, which is a warmer #fdfaf9 and was
-     visibly mismatched) -- when object-position sits outside 0-100%, part
-     of this box goes uncovered by the video and shows this color instead,
-     so it needs to match the footage exactly, not just approximately. */
+  
   background: #e5e5e4;
   color: var(--text-primary);
 }
@@ -55,9 +51,6 @@
 
 .portal-hero__eyebrow {
   margin-bottom: var(--space-2xs);
-  /* A soft light halo so the label stays readable over whatever part of
-     the video happens to sit behind it. */
-  text-shadow: 0 1px 3px #fff, 0 1px 10px #fff, 0 0 18px #fff;
 }
 
 .portal-hero__headline {
@@ -67,12 +60,9 @@
   letter-spacing: -0.02em;
   max-width: 24ch;
   min-height: 2.1em;
-  /* Black lead-in, red accent phrase (see .portal-hero__headline-accent
-     and TwoToneHeadline in PortalHero.jsx) -- a gradient text-fill read as
-     a washed-out glow next to the legibility halo, so this is two flat
-     colors instead. */
+  /* Black lead-in, red accent phrase -- see .portal-hero__headline-accent
+     and TwoToneHeadline in PortalHero.jsx. */
   color: var(--text-primary);
-  text-shadow: 0 1px 3px #fff, 0 1px 8px #fff;
 }
 
 .portal-hero__headline-accent {
@@ -99,11 +89,7 @@
   max-width: 52ch;
   font-size: var(--fs-lead);
   color: var(--text-muted);
-  /* With no scrim behind the copy, this text sits directly over whatever
-     part of the video happens to be there -- the branch/bird can make it
-     unreadable in spots. A soft white halo per-glyph keeps it legible
-     without needing a background panel. */
-  text-shadow: 0 1px 3px #fff, 0 1px 10px #fff, 0 0 18px #fff;
+  text-align: justify;
 }
 
 /* ---- Pill CTAs: primary (solid brand) and outline (bordered) -- both

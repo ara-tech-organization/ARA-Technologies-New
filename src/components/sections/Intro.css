@@ -2,22 +2,6 @@
   overflow: hidden;
 }
 
-/* ---- Signature moment 02: an oversized, near-invisible bird watermark
-   crossing in from the left behind the copy as the section scrolls into
-   view -- see the .intro__bird-ghost transform in Intro.jsx. Matches the
-   site's existing .ghost-num oversized-watermark language. ---- */
-.intro__bird-ghost {
-  position: absolute;
-  z-index: 0;
-  top: 50%;
-  left: 6%;
-  width: min(46vw, 620px);
-  height: auto;
-  transform: translateY(-50%);
-  pointer-events: none;
-  user-select: none;
-}
-
 .intro__grid {
   position: relative;
   z-index: 1;
@@ -31,7 +15,7 @@
   font-size: clamp(2rem, 1.5rem + 2vw, 3.1rem);
   line-height: 1.04;
   margin-block: var(--space-sm);
-  max-width: 16ch;
+  max-width: min(22ch, 100%);
 }
 
 .intro__text p {
@@ -68,38 +52,11 @@
   transition: transform 0.3s var(--ease-out);
 }
 
-.intro__card-grid {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  padding: var(--space-lg);
-  gap: 10px;
-}
-
-.intro__card-grid span {
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  align-self: center;
-  justify-self: center;
-  width: 6px;
-  height: 6px;
-  animation: pulse-dot 2.4s ease-in-out infinite;
-}
-
-.intro__card-line {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 12%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 0.25; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.6); }
+.intro__card-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .intro__badge {

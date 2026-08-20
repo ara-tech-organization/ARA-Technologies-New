@@ -24,14 +24,15 @@ function IndustryRow({ items, direction, startIndex }) {
 
 export function Industries({ eyebrow, h2, items }) {
   const reducedMotion = usePrefersReducedMotion();
-  const mid = Math.ceil(items.length / 2);
-  const rowA = items.slice(0, mid);
-  const rowB = items.slice(mid);
+  // Each row loops the full list rather than a half-split -- a half-split's
+  // single set can be narrower than very wide viewports, so the doubled
+  // track runs out of pills and flashes blank right before it wraps.
+  const rowB = [...items].reverse();
 
   return (
     <section className="section industries">
       <div className="container">
-        <div className="section-intro section-intro--sm">
+        <div className="section-intro section-intro--sm section-intro--center">
           <Reveal className="eyebrow">{eyebrow}</Reveal>
           <Reveal as="h2" delay={0.05}>
             {h2}
@@ -51,8 +52,8 @@ export function Industries({ eyebrow, h2, items }) {
         </div>
       ) : (
         <Reveal as="div" className="industries__marquee" delay={0.1}>
-          <IndustryRow items={rowA} direction="left" startIndex={0} />
-          <IndustryRow items={rowB} direction="right" startIndex={mid} />
+          <IndustryRow items={items} direction="left" startIndex={0} />
+          <IndustryRow items={rowB} direction="right" startIndex={items.length - 1} />
         </Reveal>
       )}
     </section>

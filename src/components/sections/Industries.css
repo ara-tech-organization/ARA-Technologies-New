@@ -1,5 +1,6 @@
 .industries {
   overflow: hidden;
+  background: linear-gradient(180deg, var(--bg-page) 0%, var(--bg-page) 50%, var(--c-red-100) 100%);
 }
 
 .industries::before {
@@ -37,6 +38,12 @@
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  /* The row clips horizontally for the edge fade, but that same clip was
+     cropping the top of pills on hover (they lift + gain a shadow). Pad
+     the clip box and cancel the added height with a negative margin so
+     the lift has room without changing the row's footprint. */
+  padding-block: 14px;
+  margin-block: -14px;
 }
 
 .industries__track {
