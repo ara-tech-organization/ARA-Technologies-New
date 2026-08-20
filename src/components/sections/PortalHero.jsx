@@ -1,70 +1,81 @@
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "../ui/Button";
 import { StatBlock } from "../ui/StatBlock";
 import { trustStats } from "../../data/brand";
 import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
 import { useIsDesktop } from "../../lib/useIsDesktop";
-import heroImg from "../../assets/hero.png";
+import { HeroScene3D } from "./HeroScene3D";
+import birdImg from "../../assets/ara-bird.png";
 import "./PortalHero.css";
 
-// The laptop opens the hero large and centered (a dominant product visual,
-// no content competing with it yet). Scroll is the only thing that moves
-// it: it holds briefly, then travels center -> right while scaling down,
-// and settles for the rest of the hero. The existing hero copy fades/lifts
-// in over the same travel window, so scrolling reads as "the laptop is
-// moving out of the way to reveal the content" rather than a hard swap.
-const LAPTOP_HOLD_END = 0.1;
-const LAPTOP_TRAVEL_END = 0.82;
+// "The bird enters the digital world": a real WebGL stage (see
+// HeroScene3D.jsx) fills the whole hero as a full-bleed backdrop -- layered
+// particle dust and the bird in continuous flight, looping above and around
+// the centered copy rather than sharing a boxed-off column with it. The
+// copy itself reveals progressively -- eyebrow, a word-by-word headline,
+// body, actions, then the trust stats. Scrolling past the hero recedes the
+// HTML content with a soft parallax/fade and feeds the same scroll progress
+// into the 3D scene, no scroll-jacking.
+const EASE = [0.16, 1, 0.3, 1];
+const HEADLINE_STAGGER = 0.045;
 
-function useRevealMotion(scrollYProgress, from, to) {
-  const opacity = useTransform(scrollYProgress, [from, to], [0, 1]);
-  const y = useTransform(scrollYProgress, [from, to], [26, 0]);
-  return { opacity, y };
-}
+const headlineContainer = {
+  hidden: {},
+  visible: { transition: { staggerChildren: HEADLINE_STAGGER, delayChildren: 0.95 } },
+};
 
-// Decorative-only, aria-hidden: a few translucent floating spheres and faint
-// drifting particles — a minimal, slow-moving technology atmosphere behind
-// the laptop, all CSS transform/opacity so it stays GPU-cheap (no images, no
-// WebGL). The earlier orbital rings and floating spheres were removed per
-// feedback.
-function AtmosphereExtras() {
+const wordVariant = {
+  hidden: { opacity: 0, y: 22, filter: "blur(8px)" },
+  visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.65, ease: EASE } },
+};
+
+function Headline({ text }) {
+  const words = text.split(" ");
   return (
-    <>
-      <span className="portal-hero__particle" aria-hidden="true" />
-      <span className="portal-hero__particle" aria-hidden="true" />
-      <span className="portal-hero__particle" aria-hidden="true" />
-      <span className="portal-hero__particle" aria-hidden="true" />
-    </>
+    <motion.h1 className="portal-hero__headline" variants={headlineContainer} initial="hidden" animate="visible">
+      {words.map((word, i) => (
+        <span className="portal-hero__word" key={`${word}-${i}`}>
+          <motion.span className="portal-hero__word-inner" variants={wordVariant}>
+            {word}
+          </motion.span>
+        </span>
+      ))}
+    </motion.h1>
   );
 }
 
-// Shared by the reduced-motion fallback and mobile: a plain, non-pinned
-// two-column-on-desktop/stacked-on-mobile layout with the full copy visible
-// from the start. Mobile drops the scroll-pinned laptop choreography
-// entirely — there isn't enough width for a dominant laptop beside the full
-// hero copy without one covering the other, and forcing the desktop
-// mechanic into a narrow viewport would mean clipping content inside the
-// pinned frame. A light mount fade-in keeps it from feeling totally inert.
+// Shared by the reduced-motion fallback and mobile: the bird sits above a
+// plain, non-choreographed content column with the full copy visible from
+// the start. Mobile drops the cinematic entrance and cursor-tilt entirely --
+// there's no pointer to react to, and the flight-in only reads well with the
+// screen-width of travel a desktop viewport gives it.
 function StaticHero({ hero, animated }) {
   const initial = animated ? { opacity: 0, y: 18 } : false;
   return (
     <section className="portal-hero portal-hero--static">
       <div className="portal-hero__atmosphere" aria-hidden="true" />
-      <AtmosphereExtras />
       <div className="container portal-hero__static-grid">
+        <motion.div
+          className="portal-hero__bird-static"
+          initial={animated ? { opacity: 0, y: -24, scale: 0.9 } : false}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.7 }}
+        >
+          <img src={birdImg} alt="" aria-hidden="true" width={440} height={726} />
+        </motion.div>
         <motion.div
           className="portal-hero__content"
           initial={initial}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
         >
           <span className="eyebrow portal-hero__eyebrow">{hero.eyebrow}</span>
-          <h1 className="portal-hero__headline">{hero.h1}</h1>
+          <h1 className="portal-hero__headline portal-hero__headline--static">{hero.h1}</h1>
           <p className="portal-hero__body">{hero.body}</p>
           <div className="portal-hero__actions">
-            {hero.primaryCta && <Button {...hero.primaryCta} variant="primary" />}
-            {hero.secondaryCta && <Button {...hero.secondaryCta} variant="outline" />}
+            {hero.primaryCta && <Button {...hero.primaryCta} variant="primary" data-cursor="Call" />}
+            {hero.secondaryCta && <Button {...hero.secondaryCta} variant="outline" data-cursor="Chat" />}
           </div>
           <div className="portal-hero__stats">
             {trustStats.map((s) => (
@@ -72,78 +83,14 @@ function StaticHero({ hero, animated }) {
             ))}
           </div>
         </motion.div>
-        <motion.div
-          className="portal-hero__laptop-static"
-          initial={animated ? { opacity: 0, scale: 0.94 } : false}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
-        >
-          <img src={heroImg} alt="ARA Technologies" width={1536} height={1024} />
-        </motion.div>
       </div>
     </section>
   );
 }
 
 export function PortalHero({ hero }) {
-  const wrapperRef = useRef(null);
-  const stageRef = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
   const isDesktop = useIsDesktop(900);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
-  const { scrollYProgress: rawScrollProgress } = useScroll({ target: wrapperRef, offset: ["start start", "end end"] });
-
-  // Framer's scroll-linked motion values carry an internal "accelerate" flag
-  // that can opt narrow-range useTransform calls into a native CSS
-  // scroll-timeline path — which, for several overlapping mid-range reveal
-  // windows off the same source, was producing values that ramped up then
-  // incorrectly decayed back toward 0 well before the scroll actually
-  // reversed. Mirroring into a plain motion value (no such flag) forces the
-  // normal, always-correct JS-computed interpolation for every transform
-  // derived from it below.
-  const scrollYProgress = useMotionValue(0);
-  useEffect(() => {
-    const unsub = rawScrollProgress.on("change", (v) => scrollYProgress.set(v));
-    return unsub;
-  }, [rawScrollProgress, scrollYProgress]);
-
-  const laptopX = useTransform(
-    scrollYProgress,
-    [0, LAPTOP_HOLD_END, LAPTOP_TRAVEL_END],
-    ["-50%", "-50%", "calc(-50% + 16vw)"]
-  );
-  const laptopScale = useTransform(scrollYProgress, [0, LAPTOP_HOLD_END, LAPTOP_TRAVEL_END], [1, 1, 0.74]);
-  const laptopRotate = useTransform(scrollYProgress, [0, LAPTOP_HOLD_END, LAPTOP_TRAVEL_END], [0, 0, -3]);
-  const shadowOpacity = useTransform(scrollYProgress, [0, LAPTOP_TRAVEL_END], [0.6, 0.4]);
-
-  // Background moves slowest, content a little faster, laptop the most —
-  // the bg -> content -> laptop depth hierarchy.
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "-4%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0px", "-10px"]);
-
-  // In the final stretch, the whole hero (background included) recedes —
-  // scales down and dims a touch — right as the next section's rise begins,
-  // so it visibly moves away behind the incoming panel instead of just
-  // sitting flat underneath it.
-  const heroRecedeScale = useTransform(scrollYProgress, [0.86, 1], [1, 0.94]);
-  const heroRecedeOpacity = useTransform(scrollYProgress, [0.86, 1], [1, 0.55]);
-
-  const eyebrowReveal = useRevealMotion(scrollYProgress, 0.14, 0.32);
-  const headingReveal = useRevealMotion(scrollYProgress, 0.2, 0.42);
-  const bodyReveal = useRevealMotion(scrollYProgress, 0.3, 0.52);
-  const actionsReveal = useRevealMotion(scrollYProgress, 0.4, 0.6);
-  const statsReveal = useRevealMotion(scrollYProgress, 0.48, 0.68);
-
-  const handlePointerMove = (e) => {
-    if (reducedMotion || !stageRef.current) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-    setTilt({ x, y });
-  };
-
-  const handlePointerLeave = () => setTilt({ x: 0, y: 0 });
 
   if (reducedMotion) {
     return <StaticHero hero={hero} animated={false} />;
@@ -153,55 +100,65 @@ export function PortalHero({ hero }) {
     return <StaticHero hero={hero} animated />;
   }
 
+  return <HeroDesktop hero={hero} />;
+}
+
+function HeroDesktop({ hero }) {
+  const wrapperRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: wrapperRef, offset: ["start start", "end start"] });
+
+  const heroOpacity = useTransform(scrollYProgress, [0, 1], [1, 0.45]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -26]);
+  const contentX = useTransform(scrollYProgress, [0, 1], [0, -18]);
+
   return (
     <section className="portal-hero-wrapper" ref={wrapperRef}>
-      <motion.div
-        className="portal-hero"
-        ref={stageRef}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-        style={{ scale: heroRecedeScale, opacity: heroRecedeOpacity }}
-      >
-        <motion.div className="portal-hero__atmosphere" style={{ y: bgY }} aria-hidden="true" />
-        <AtmosphereExtras />
+      <motion.div className="portal-hero" style={{ opacity: heroOpacity }}>
+        <div className="portal-hero__atmosphere" aria-hidden="true" />
+        <HeroScene3D scrollValue={() => scrollYProgress.get()} />
 
         <div className="container portal-hero__layout">
-          <motion.div className="portal-hero__content" style={{ y: contentY }}>
-            <motion.span className="eyebrow portal-hero__eyebrow" style={eyebrowReveal}>
+          <motion.div className="portal-hero__content" style={{ x: contentX, y: contentY }}>
+            <motion.span
+              className="eyebrow portal-hero__eyebrow"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.5, ease: EASE }}
+            >
               {hero.eyebrow}
             </motion.span>
 
-            <motion.h1 className="portal-hero__headline" style={headingReveal}>
-              {hero.h1}
-            </motion.h1>
+            <Headline text={hero.h1} />
 
-            <motion.p className="portal-hero__body" style={bodyReveal}>
+            <motion.p
+              className="portal-hero__body"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 1.35, ease: EASE }}
+            >
               {hero.body}
             </motion.p>
 
-            <motion.div className="portal-hero__actions" style={actionsReveal}>
-              {hero.primaryCta && <Button {...hero.primaryCta} variant="primary" />}
-              {hero.secondaryCta && <Button {...hero.secondaryCta} variant="outline" />}
+            <motion.div
+              className="portal-hero__actions"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 1.5, ease: EASE }}
+            >
+              {hero.primaryCta && <Button {...hero.primaryCta} variant="primary" data-cursor="Call" />}
+              {hero.secondaryCta && <Button {...hero.secondaryCta} variant="outline" data-cursor="Chat" />}
             </motion.div>
 
-            <motion.div className="portal-hero__stats" style={statsReveal}>
+            <motion.div
+              className="portal-hero__stats"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 1.65, ease: EASE }}
+            >
               {trustStats.map((s) => (
                 <StatBlock key={s.label} value={s.value} suffix={s.suffix} label={s.label} />
               ))}
             </motion.div>
-          </motion.div>
-
-          <motion.div
-            className="portal-hero__laptop-slot"
-            style={{ x: laptopX, y: "-50%", scale: laptopScale, rotate: laptopRotate }}
-          >
-            <div
-              className="portal-hero__laptop-inner"
-              style={{ transform: `translate(${tilt.x * 8}px, ${tilt.y * 6}px) rotate(${tilt.x * 1}deg)` }}
-            >
-              <motion.div className="portal-hero__laptop-shadow" style={{ opacity: shadowOpacity }} aria-hidden="true" />
-              <img className="portal-hero__laptop-img" src={heroImg} alt="ARA Technologies" width={1536} height={1024} />
-            </div>
           </motion.div>
         </div>
 

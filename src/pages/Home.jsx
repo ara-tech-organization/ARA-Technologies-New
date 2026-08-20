@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { PageMeta } from "../components/layout/PageMeta";
 import { buildFaqSchema } from "../lib/schema";
 import { PortalHero } from "../components/sections/PortalHero";
@@ -10,6 +11,7 @@ import { TechStackSection } from "../components/sections/TechStackSection";
 import { ProcessSection } from "../components/sections/ProcessSection";
 import { FaqSection } from "../components/sections/FaqSection";
 import { FinalCta } from "../components/sections/FinalCta";
+import { CursorSpotlight } from "../components/ui/CursorSpotlight";
 import {
   homeSeo,
   homeHero,
@@ -24,8 +26,15 @@ import {
 } from "../data/home";
 
 export default function Home() {
+  useEffect(() => {
+    document.body.classList.add("has-custom-cursor");
+    return () => document.body.classList.remove("has-custom-cursor");
+  }, []);
+
   return (
     <>
+      <CursorSpotlight />
+
       <PageMeta
         title={homeSeo.title}
         description={homeSeo.description}

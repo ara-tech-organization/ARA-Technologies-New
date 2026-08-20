@@ -70,6 +70,48 @@
   }
 }
 
+/* ---- The returning bird: small, quiet, tucked into a corner rather than
+   dominating the frame -- the environment has calmed down by this point in
+   the page, so its re-entrance is a settle, not a second flight-in. ---- */
+.final-cta__bird {
+  position: absolute;
+  right: clamp(1rem, 6vw, 6rem);
+  bottom: 0;
+  z-index: 0;
+  width: min(16vw, 170px);
+  opacity: 0.9;
+  filter: saturate(0.82);
+  pointer-events: none;
+  animation: final-cta-bird-idle 7s ease-in-out infinite;
+}
+
+.final-cta__bird img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 14px 20px rgba(12, 7, 8, 0.18));
+}
+
+@keyframes final-cta-bird-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .final-cta__bird {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .final-cta__bird {
+    position: static;
+    width: 96px;
+    margin: 0 auto var(--space-sm);
+    opacity: 1;
+  }
+}
+
 .final-cta__content {
   position: relative;
   z-index: 1;

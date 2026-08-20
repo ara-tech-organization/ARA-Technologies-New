@@ -47,7 +47,12 @@ export function ServiceMap({ eyebrow, h2, body, items }) {
                 </svg>
               </span>
 
-              <Link className="service-map__card-link" to={item.to} aria-label={`Explore ${item.title}`} />
+              <Link
+                className="service-map__card-link"
+                to={item.to}
+                aria-label={`Explore ${item.title}`}
+                data-cursor="Explore"
+              />
             </Reveal>
           ))}
         </div>

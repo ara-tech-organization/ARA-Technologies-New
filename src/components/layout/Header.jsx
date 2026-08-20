@@ -51,7 +51,7 @@ export function Header() {
         </nav>
 
         <div className="site-header__cta">
-          <Button label="Talk to Us" type="phone" variant="primary" />
+          <Button label="Talk to Us" type="phone" variant="primary" data-cursor="Call" />
         </div>
 
         <button

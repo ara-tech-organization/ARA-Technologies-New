@@ -2,11 +2,20 @@
   overflow: hidden;
 }
 
-.intro__ghost-num {
-  top: -4%;
-  left: -1%;
-  font-size: clamp(9rem, 6rem + 12vw, 17rem);
-  --ghost-opacity: 0.045;
+/* ---- Signature moment 02: an oversized, near-invisible bird watermark
+   crossing in from the left behind the copy as the section scrolls into
+   view -- see the .intro__bird-ghost transform in Intro.jsx. Matches the
+   site's existing .ghost-num oversized-watermark language. ---- */
+.intro__bird-ghost {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 6%;
+  width: min(46vw, 620px);
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
 }
 
 .intro__grid {
