@@ -79,7 +79,7 @@
 .final-cta__bird {
   position: absolute;
   left: 0;
-  bottom: 4;
+  top: 50%;
   z-index: 0;
   width: min(20vw, 280px);
   opacity: 0.9;
@@ -96,8 +96,8 @@
 }
 
 @keyframes final-cta-bird-idle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  0%, 100% { transform: translateY(-50%); }
+  50% { transform: translateY(calc(-50% - 6px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
