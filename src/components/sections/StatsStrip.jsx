@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { Reveal } from "../ui/Reveal";
 import { StatBlock } from "../ui/StatBlock";
-import { trustStats } from "../../data/brand";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { trustStats } from "@/data/brand";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import "./StatsStrip.css";
 
 function StatItem({ stat, index }) {

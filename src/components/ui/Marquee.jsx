@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { motion, useAnimationFrame, useMotionValue } from "framer-motion";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import "./Marquee.css";
 
 export function Marquee({ items, speed = 32 }) {

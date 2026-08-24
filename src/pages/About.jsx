@@ -17,10 +17,16 @@ import {
 
 export default function About() {
   return (
-    <>
+    <div className="live-theme">
       <PageMeta title={aboutSeo.title} description={aboutSeo.description} canonical={aboutSeo.canonical} />
 
-      <AboutHero eyebrow={aboutHero.eyebrow} h1={aboutHero.h1} body={aboutHero.body} cta={aboutHero.cta} />
+      <AboutHero
+        eyebrow={aboutHero.eyebrow}
+        h1={aboutHero.h1}
+        body={aboutHero.body}
+        cta={aboutHero.cta}
+        secondaryCta={{ label: "Chat Now", type: "whatsapp" }}
+      />
 
       <TrustBar />
 
@@ -38,6 +44,6 @@ export default function About() {
         primaryCta={aboutFinalCta.primaryCta}
         secondaryCta={aboutFinalCta.secondaryCta}
       />
-    </>
+    </div>
   );
 }

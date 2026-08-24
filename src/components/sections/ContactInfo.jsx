@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal } from "../ui/Reveal";
-import { useTilt } from "../../lib/useTilt";
-import { brand } from "../../data/brand";
-import { accentAt } from "../../lib/accents";
+import { useTilt } from "@/lib/useTilt";
+import { brand } from "@/data/brand";
+import { accentAt } from "@/lib/accents";
 import "./ContactInfo.css";
 
 const ICONS = {

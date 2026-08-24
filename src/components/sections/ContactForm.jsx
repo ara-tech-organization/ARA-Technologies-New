@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "../ui/Button";
-import { brand } from "../../data/brand";
-import { contactFormFields } from "../../data/contact";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { brand } from "@/data/brand";
+import { contactFormFields } from "@/data/contact";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import "./ContactForm.css";
 
 const SERVICE_ICONS = {

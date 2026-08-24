@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { PageMeta } from "../components/layout/PageMeta";
 import { buildFaqSchema } from "../lib/schema";
 import { PortalHero } from "../components/sections/PortalHero";
-import { TrustBar } from "../components/sections/TrustBar";
 import { Intro } from "../components/sections/Intro";
 import { ServiceMap } from "../components/sections/ServiceMap";
 import { Differentiators } from "../components/sections/Differentiators";
@@ -24,6 +23,7 @@ import {
   homeFaqs,
   homeFinalCta,
 } from "../data/home";
+import { servicesList } from "../data/servicesOverview";
 
 export default function Home() {
   useEffect(() => {
@@ -44,48 +44,58 @@ export default function Home() {
 
       <PortalHero hero={homeHero} />
 
-      <TrustBar overlap />
+      {/* Hero is left as-is; everything below is redesigned to match the
+          live site's layout and Inter/red/pill-button look (see
+          src/styles/live-theme.css). */}
+      <div className="live-theme">
+        <Intro eyebrow={homeIntro.eyebrow} h2={homeIntro.h2} body={homeIntro.body} cta={homeIntro.cta} />
 
-      <Intro eyebrow={homeIntro.eyebrow} h2={homeIntro.h2} body={homeIntro.body} cta={homeIntro.cta} />
+        <ServiceMap
+          eyebrow={homeServiceMap.eyebrow}
+          h2={homeServiceMap.h2}
+          body={homeServiceMap.body}
+          items={servicesList}
+        />
 
-      <ServiceMap
-        eyebrow={homeServiceMap.eyebrow}
-        h2={homeServiceMap.h2}
-        body={homeServiceMap.body}
-        items={homeServiceMap.items}
-      />
+        <Differentiators
+          eyebrow={homeDifferentiators.eyebrow}
+          h2={homeDifferentiators.h2}
+          body={homeDifferentiators.body}
+          items={homeDifferentiators.items}
+        />
 
-      <Differentiators
-        eyebrow={homeDifferentiators.eyebrow}
-        h2={homeDifferentiators.h2}
-        body={homeDifferentiators.body}
-        items={homeDifferentiators.items}
-      />
+        <Industries
+          eyebrow={homeIndustries.eyebrow}
+          h2={homeIndustries.h2}
+          body={homeIndustries.body}
+          items={homeIndustries.items}
+        />
 
-      <Industries eyebrow={homeIndustries.eyebrow} h2={homeIndustries.h2} items={homeIndustries.items} />
+        <TechStackSection
+          eyebrow={homeTechStack.eyebrow}
+          h2={homeTechStack.h2}
+          body={homeTechStack.body}
+          groups={homeTechStack.groups}
+          variant="plain"
+        />
 
-      <TechStackSection
-        eyebrow={homeTechStack.eyebrow}
-        h2={homeTechStack.h2}
-        body={homeTechStack.body}
-        groups={homeTechStack.groups}
-      />
+        <ProcessSection
+          eyebrow={homeProcess.eyebrow}
+          h2={homeProcess.h2}
+          steps={homeProcess.steps}
+          cta={homeProcess.cta}
+          variant="plain"
+        />
 
-      <ProcessSection
-        eyebrow={homeProcess.eyebrow}
-        h2={homeProcess.h2}
-        steps={homeProcess.steps}
-        cta={homeProcess.cta}
-      />
+        <FaqSection eyebrow={homeFaqs.eyebrow} heading={homeFaqs.h2} items={homeFaqs.items} />
 
-      <FaqSection eyebrow={homeFaqs.eyebrow} heading={homeFaqs.h2} items={homeFaqs.items} />
-
-      <FinalCta
-        heading={homeFinalCta.h2}
-        body={homeFinalCta.body}
-        primaryCta={homeFinalCta.primaryCta}
-        secondaryCta={homeFinalCta.secondaryCta}
-      />
+        <FinalCta
+          heading={homeFinalCta.h2}
+          body={homeFinalCta.body}
+          primaryCta={homeFinalCta.primaryCta}
+          secondaryCta={homeFinalCta.secondaryCta}
+        />
+      </div>
     </>
   );
 }

@@ -25,69 +25,14 @@ export const homeIntro = {
   cta: { label: "Learn more", to: "/about-us" },
 };
 
+// items intentionally omitted here — Home reuses the full servicesList from
+// data/servicesOverview.js (same 6 services as the Services page) so the
+// grid fills cleanly instead of leaving an orphaned 4th card.
 export const homeServiceMap = {
   eyebrow: "What We Do",
   h2: "End-to-End Technology Solutions, Built Around You",
   body:
     "From custom software to AI-powered automation, we offer everything a growing business needs under one roof, so you get a consistent team, a consistent vision, and a single point of accountability.",
-  items: [
-    {
-      index: "01",
-      title: "Software Development",
-      tag: "Enterprise",
-      body:
-        "As a dedicated software development company in Thanjavur, we build scalable, secure, and intelligent custom software tailored to your exact business processes including ERP systems, CRM platforms, and SaaS products. Every solution is engineered with automation baked in, so your software doesn't just run your business, it actively makes it more efficient.",
-      bullets: [
-        "ERP & CRM systems built around your workflows",
-        "SaaS products, scalable and subscription-ready",
-        "Automation baked in from day one",
-        "Secure, enterprise-grade architecture",
-      ],
-      to: "/software-development",
-    },
-    {
-      index: "02",
-      title: "Mobile App Development",
-      tag: "iOS & Android",
-      body:
-        "We're a mobile app development company that builds high-performance Android, iOS, and cross-platform apps using Flutter and React Native. From concept to App Store launch, we focus on clean design, smooth performance, and an experience your users will actually enjoy.",
-      bullets: [
-        "Native Android & iOS performance",
-        "Flutter & React Native, one codebase for both",
-        "Clean design, smooth day-to-day UX",
-        "Full App Store & Play Store launch support",
-      ],
-      to: "/mobile-app-development",
-    },
-    {
-      index: "03",
-      title: "Website Development",
-      tag: "Conversion-Focused",
-      body:
-        "Your website is often the first impression your business makes — we make sure it counts. As a website development company focused on conversions, we build modern, responsive business websites, e-commerce stores, and landing pages designed to turn visitors into customers, not just page views.",
-      bullets: [
-        "Responsive business websites",
-        "E-commerce stores built to sell",
-        "Landing pages optimized for conversions",
-        "SEO-friendly from the ground up",
-      ],
-      to: "/website-development",
-    },
-    {
-      index: "04",
-      title: "AI & Automation",
-      tag: "Core USP",
-      body:
-        "This is where we go beyond typical development. As an AI automation company, we integrate AI chatbots, workflow automation, and predictive analytics directly into your operations, cutting down manual work, reducing errors, and freeing your team to focus on growth instead of repetitive tasks.",
-      bullets: [
-        "AI chatbots for customer support",
-        "Workflow automation, less manual work",
-        "Predictive analytics for smarter decisions",
-        "Fewer errors, faster operations",
-      ],
-      to: "/ai-automation",
-    },
-  ],
 };
 
 export const homeDifferentiators = {
@@ -125,18 +70,69 @@ export const homeDifferentiators = {
 
 export const homeIndustries = {
   eyebrow: "Industries",
-  h2: "Trusted Across Every Sector",
+  h2: "Built Around Your Industry",
+  body: "Trusted across every sector — hover a card to see typical challenges, the ARA solution and relevant products.",
   items: [
-    "E-Commerce",
-    "Education",
-    "Healthcare",
-    "Real Estate",
-    "Finance",
-    "Startups & Enterprises",
-    "Manufacturing",
-    "Hospitality & Travel",
-    "Logistics & Supply Chain",
-    "Media & Entertainment",
+    {
+      name: "E-Commerce",
+      challenge: "Converting traffic into sales and keeping inventory, orders and recommendations in sync.",
+      solution: "Product recommendations, customer behavior tracking, secure checkout and AI-powered storefronts.",
+      tags: ["Jewellery E-Commerce Platform", "Website Development", "AI & Automation"],
+    },
+    {
+      name: "Education",
+      challenge: "Manual administration and fragmented parent communication.",
+      solution: "Learning automation, student tracking systems and a complete school ERP.",
+      tags: ["ARA SchoolMate", "Software Development"],
+    },
+    {
+      name: "Healthcare",
+      challenge: "Appointment overhead and scattered patient data.",
+      solution: "Appointment automation and data management systems.",
+      tags: ["AI & Automation", "Mobile App Development"],
+    },
+    {
+      name: "Real Estate",
+      challenge: "Lead follow-up, listings and client communication at scale.",
+      solution: "Custom portals, WhatsApp engagement and mobile apps.",
+      tags: ["ARA ChatPilot", "Website Development"],
+    },
+    {
+      name: "Finance",
+      challenge: "Secure, compliant systems with reliable reporting.",
+      solution: "Enterprise software with analytics and automation built in.",
+      tags: ["Software Development", "AI & Automation"],
+    },
+    {
+      name: "Startups & Enterprises",
+      challenge: "Launching fast without building on foundations that won't scale.",
+      solution: "MVPs in weeks on scale-ready architecture; modernization for established systems.",
+      tags: ["Product Development", "Software Development"],
+    },
+    {
+      name: "Manufacturing",
+      challenge: "Disconnected operations across departments.",
+      solution: "ERP systems and business process automation.",
+      tags: ["Software Development", "AI & Automation"],
+    },
+    {
+      name: "Hospitality & Travel",
+      challenge: "Bookings, guest communication and repeat business.",
+      solution: "Booking systems, on-demand apps and AI chat support.",
+      tags: ["Mobile App Development", "ARA ChatPilot"],
+    },
+    {
+      name: "Logistics & Supply Chain",
+      challenge: "Tracking shipments and coordinating fleets in real time.",
+      solution: "Custom logistics platforms with live tracking and automation.",
+      tags: ["Software Development", "AI & Automation"],
+    },
+    {
+      name: "Media & Entertainment",
+      challenge: "Managing content pipelines and audience engagement at scale.",
+      solution: "Content platforms and AI-powered audience tools.",
+      tags: ["Website Development", "AI & Automation"],
+    },
   ],
 };
 

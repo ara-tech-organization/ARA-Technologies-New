@@ -12,6 +12,7 @@ export const productsHero = {
 
 export const products = [
   {
+    slug: "schoolmate",
     name: "ARA SchoolMate",
     tag: "School ERP",
     body: "A complete schooling ERP software that simplifies school management and parent communication from one platform.",
@@ -19,6 +20,7 @@ export const products = [
     cta: "Explore SchoolMate",
   },
   {
+    slug: "social-forge",
     name: "ARA Social Forge",
     tag: "Social Media Control Room",
     body: "A social media control room that lets you run the Facebook and Instagram accounts of all your clients from one place without logging into each account separately.",
@@ -26,6 +28,7 @@ export const products = [
     cta: "Explore Social Forge",
   },
   {
+    slug: "chatpilot",
     name: "ARA ChatPilot",
     tag: "WhatsApp Automation",
     body: "An intelligent WhatsApp communication platform that helps businesses manage conversations, automate AI-powered replies, and run WhatsApp campaigns from a single dashboard.",
@@ -33,6 +36,7 @@ export const products = [
     cta: "Explore ChatPilot",
   },
   {
+    slug: "jewellery-ecommerce",
     name: "Jewellery E-Commerce Platform",
     tag: "Retail Commerce",
     body: "A complete e-commerce and management platform built specifically for jewellery businesses, showrooms, gold retailers, diamond stores, and multi-category jewellery brands.",
@@ -40,6 +44,7 @@ export const products = [
     cta: "Explore the Jewellery Platform",
   },
   {
+    slug: "humansync",
     name: "ARA Humansync",
     tag: "HRM Platform",
     body: "A smart HRM (Human Resource Management) platform that simplifies employee management, attendance, payroll, and performance tracking all from one system.",
@@ -49,7 +54,8 @@ export const products = [
 ];
 
 export const productsFinalCta = {
-  body: "Interested in our products? Get in touch to learn more or discuss how our products can work for your business.",
+  h2: "Ready to Put These Products to Work?",
+  body: "Book a walkthrough of any product on this page, or tell us what you're trying to solve and we'll point you to the right fit.",
   primaryCta: { label: "Get in Touch", type: "phone" },
   secondaryCta: { label: "View Our Services", to: "/services" },
 };

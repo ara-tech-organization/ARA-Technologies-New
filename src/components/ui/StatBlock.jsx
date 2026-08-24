@@ -1,5 +1,5 @@
-import { useInView } from "../../lib/useInView";
-import { useCountUp } from "../../lib/useCountUp";
+import { useInView } from "@/lib/useInView";
+import { useCountUp } from "@/lib/useCountUp";
 import "./StatBlock.css";
 
 export function StatBlock({ value, suffix = "", label }) {

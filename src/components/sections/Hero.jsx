@@ -4,9 +4,9 @@ import { Button } from "../ui/Button";
 import { StatBlock } from "../ui/StatBlock";
 import { MockDashboard } from "../ui/MockDashboard";
 import { HeroIllustration } from "./HeroIllustration";
-import { trustStats } from "../../data/brand";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
-import { useScrollParallax } from "../../lib/useScrollParallax";
+import { trustStats } from "@/data/brand";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { useScrollParallax } from "@/lib/useScrollParallax";
 import "./Hero.css";
 
 const headingReveal = {

@@ -4,13 +4,14 @@
   left: 0;
   right: 0;
   z-index: 100;
-  padding-block: 1.4rem;
+  padding-block: 0.75rem;
+  background: var(--bg-page);
   transition: padding 0.4s var(--ease-out), background 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), backdrop-filter 0.4s var(--ease-out);
 }
 
 .site-header.is-scrolled {
-  padding-block: 0.85rem;
-  background: rgba(251, 250, 255, 0.78);
+  padding-block: 0.5rem;
+  background: color-mix(in srgb, var(--bg-page) 85%, transparent);
   backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 var(--border-soft);
 }
@@ -36,7 +37,7 @@
 .site-header__logo-crop {
   display: flex;
   align-items: center;
-  height: 88px;
+  height: 44px;
 }
 
 .site-header__logo-crop img {
@@ -48,37 +49,193 @@
 .site-header__nav {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 0.2rem;
+}
+
+.site-header__item {
+  position: relative;
 }
 
 .site-header__link {
-  position: relative;
-  font-size: 0.92rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 2.35rem;
+  padding-inline: 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--text-primary);
-  padding-block: 0.3rem;
+  transition: background 0.25s var(--ease-out), color 0.25s var(--ease-out);
 }
 
-.site-header__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 2px;
-  background: var(--gradient-brand);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s var(--ease-out);
-}
-
-.site-header__link:hover::after,
-.site-header__link.is-active::after {
-  transform: scaleX(1);
+.site-header__link:hover {
+  background: var(--bg-soft);
+  color: var(--text-primary);
 }
 
 .site-header__link.is-active {
   color: var(--brand-primary);
+}
+
+.site-header__chevron {
+  color: var(--text-muted);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.site-header__item:hover .site-header__chevron,
+.site-header__link[aria-expanded="true"] .site-header__chevron {
+  transform: rotate(180deg);
+}
+
+/* ---- Dropdown panels: every menu is a full-width mega-panel, centered
+   under the header regardless of which trigger opened it. ---- */
+.site-header__panel {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translate(-50%, 6px);
+  width: min(1040px, 92vw);
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-lift);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+  z-index: 1;
+}
+
+.is-scrolled .site-header__panel {
+  top: 48px;
+}
+
+.site-header__panel.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.site-header__panel-split {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* About: narrow fixed link list + a promo card that fills the rest. */
+.site-header__panel-split--list {
+  grid-template-columns: 220px 1fr;
+}
+
+.site-header__panel-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header__panel-list a {
+  display: block;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.site-header__panel-list a:hover {
+  background: var(--brand-tint);
+  color: var(--brand-primary);
+}
+
+.site-header__panel-grid {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.site-header__panel-grid--services {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.site-header__panel-grid--products {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.site-header__panel-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s var(--ease-out);
+}
+
+.site-header__panel-tile:hover {
+  background: var(--bg-soft);
+}
+
+.site-header__panel-tile-label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.site-header__panel-tile-desc {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.site-header__panel-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--brand-tint);
+  color: var(--brand-primary);
+}
+
+/* ---- Promo card: right-hand column of every mega-panel ---- */
+.site-header__promo {
+  width: 100%;
+  padding: 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+}
+
+.site-header__promo-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.site-header__promo-body {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.site-header__promo-link {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+@media (max-width: 1200px) {
+  .site-header__panel-grid--services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .site-header__burger {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { CategoryIcon } from "../../lib/categoryIcons";
-import { accentAt } from "../../lib/accents";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { CategoryIcon } from "@/lib/categoryIcons";
+import { accentAt } from "@/lib/accents";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import "./ProjectsShowcase.css";
 
 function Arrow() {

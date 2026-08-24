@@ -1,4 +1,4 @@
-import { accentAt } from "../../lib/accents";
+import { accentAt } from "@/lib/accents";
 import "./Pills.css";
 
 export function Pills({ items }) {

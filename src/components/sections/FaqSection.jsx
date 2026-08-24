@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "../ui/Reveal";
 import { Accordion } from "../ui/Accordion";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import "./FaqSection.css";
 
 export function FaqSection({ eyebrow = "FAQ", heading = "Frequently Asked Questions", items }) {

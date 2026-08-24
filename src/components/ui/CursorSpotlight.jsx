@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import "./CursorSpotlight.css";
 
 const FINE_POINTER_QUERY = "(hover: hover) and (pointer: fine)";
@@ -45,6 +45,7 @@ export function CursorSpotlight() {
 
   const [label, setLabel] = useState("");
   const [visible, setVisible] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     if (!active) return undefined;
@@ -55,6 +56,7 @@ export function CursorSpotlight() {
       setVisible(true);
     };
     const handleOver = (e) => {
+      setHidden(!!e.target.closest?.("[data-cursor-hide]"));
       const target = e.target.closest?.("[data-cursor]");
       setLabel(target ? target.getAttribute("data-cursor") || "" : "");
     };
@@ -74,7 +76,7 @@ export function CursorSpotlight() {
 
   return (
     <motion.div
-      className={`cursor-spotlight ${label ? "is-hovering" : ""} ${visible ? "is-visible" : ""}`}
+      className={`cursor-spotlight ${label ? "is-hovering" : ""} ${visible && !hidden ? "is-visible" : ""}`}
       style={{ transform }}
       aria-hidden="true"
     >

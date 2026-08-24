@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import "./ScrollRail.css";
 
 // Fixed wayfinding rail for long single-page layouts — ticks light up as

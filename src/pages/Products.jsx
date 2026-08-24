@@ -3,11 +3,10 @@ import { ProductsHero } from "../components/sections/ProductsHero";
 import { ProductShowcase } from "../components/sections/ProductShowcase";
 import { FinalCta } from "../components/sections/FinalCta";
 import { productsSeo, productsHero, products, productsFinalCta } from "../data/products";
-import { trustStats } from "../data/brand";
 
 export default function Products() {
   return (
-    <>
+    <div className="live-theme">
       <PageMeta title={productsSeo.title} description={productsSeo.description} canonical={productsSeo.canonical} />
 
       <ProductsHero
@@ -16,8 +15,6 @@ export default function Products() {
         body={productsHero.body}
         primaryCta={{ label: "Talk to Us", type: "phone" }}
         secondaryCta={{ label: "Chat Now", type: "whatsapp" }}
-        stats={trustStats}
-        products={products}
       />
 
       <section className="section">
@@ -27,11 +24,11 @@ export default function Products() {
       </section>
 
       <FinalCta
-        heading="Interested in Our Products?"
+        heading={productsFinalCta.h2}
         body={productsFinalCta.body}
         primaryCta={productsFinalCta.primaryCta}
         secondaryCta={productsFinalCta.secondaryCta}
       />
-    </>
+    </div>
   );
 }

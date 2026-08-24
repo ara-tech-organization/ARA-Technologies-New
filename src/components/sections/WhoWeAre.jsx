@@ -1,9 +1,9 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "../ui/Reveal";
 import { ScrollText } from "../ui/ScrollText";
-import { useScrollParallax } from "../../lib/useScrollParallax";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
-import whoWeAreImage from "../../assets/educonnect-hero-people.png";
+import { useScrollParallax } from "@/lib/useScrollParallax";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import whoWeAreImage from "@/assets/educonnect-hero-people.png";
 import "./WhoWeAre.css";
 
 export function WhoWeAre({ eyebrow, h2, body }) {

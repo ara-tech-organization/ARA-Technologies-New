@@ -1,68 +1,24 @@
-import { motion } from "framer-motion";
-import { NetworkCanvas } from "../ui/NetworkCanvas";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { Reveal } from "../ui/Reveal";
 import "./ContactHero.css";
 
-function KineticWords({ text, delay = 0, reducedMotion }) {
-  const words = text.split(" ");
-  return (
-    <>
-      {words.map((w, i) => (
-        <span className="contact-hero__word-mask" key={`${w}-${i}`}>
-          <motion.span
-            className="contact-hero__word"
-            initial={reducedMotion ? false : { y: "115%" }}
-            animate={{ y: "0%" }}
-            transition={{ duration: 0.8, delay: delay + i * 0.045, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {w}
-            {i < words.length - 1 ? " " : ""}
-          </motion.span>
-        </span>
-      ))}
-    </>
-  );
-}
-
 export function ContactHero({ eyebrow, h1, body }) {
-  const reducedMotion = usePrefersReducedMotion();
-  const initial = reducedMotion ? false : { opacity: 0, y: 18 };
-
   return (
     <section className="contact-hero">
-      <div className="contact-hero__canvas-wrap">
-        <NetworkCanvas className="contact-hero__canvas" />
+      <div className="live-aurora" aria-hidden="true">
+        <span /><span /><span /><span />
       </div>
-      <span className="ghost-num contact-hero__ghost-num" aria-hidden="true">@</span>
+      <div className="live-grid-bg" aria-hidden="true" />
 
-      <div className="container contact-hero__content">
-        <div className="section-top">
-          <span className="index-num">✉</span>
-          <span className="eyebrow">{eyebrow}</span>
-        </div>
+      <div className="container contact-hero__inner">
+        <Reveal className="eyebrow">{eyebrow}</Reveal>
 
-        <h1 className="contact-hero__heading">
-          <KineticWords text={h1} reducedMotion={reducedMotion} />
-        </h1>
+        <Reveal as="h1" className="contact-hero__heading" delay={0.06}>
+          {h1}
+        </Reveal>
 
-        <motion.p
-          className="contact-hero__body"
-          initial={initial}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.55 }}
-        >
+        <Reveal as="p" className="contact-hero__body" delay={0.14}>
           {body}
-        </motion.p>
-
-        <motion.div
-          className="contact-hero__badge"
-          initial={initial}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.68 }}
-        >
-          <span className="contact-hero__badge-dot" />
-          Avg. response time — within 24 hours
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { useInView } from "../../lib/useInView";
+import { useInView } from "@/lib/useInView";
 import "./MockDashboard.css";
 
 const BAR_HEIGHTS = [40, 70, 55, 90, 65, 45, 80];

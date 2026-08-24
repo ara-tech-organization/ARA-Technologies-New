@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { PageMeta } from "../components/layout/PageMeta";
 import { ProjectsHero } from "../components/sections/ProjectsHero";
 import { ProjectsShowcase } from "../components/sections/ProjectsShowcase";
@@ -18,15 +18,13 @@ import {
 import "./Projects.css";
 
 export default function Projects() {
-  const tickerItems = useMemo(() => featuredWork.map((item) => item.name), []);
-
   useEffect(() => {
     document.body.classList.add("has-custom-cursor");
     return () => document.body.classList.remove("has-custom-cursor");
   }, []);
 
   return (
-    <div className="projects-page">
+    <div className="projects-page live-theme">
       <span className="projects-page__grain" aria-hidden="true" />
       <CursorSpotlight />
 
@@ -37,12 +35,8 @@ export default function Projects() {
         eyebrow="Our Work"
         h1={projectsHero.h1}
         body={projectsHero.body}
-        tickerItems={tickerItems}
-        stats={[
-          { value: "150+", label: "Projects Delivered" },
-          { value: "50+", label: "Happy Clients" },
-          { value: "99%", label: "Client Satisfaction" },
-        ]}
+        primaryCta={{ label: "Talk to Us", type: "phone" }}
+        secondaryCta={{ label: "Chat Now", type: "whatsapp" }}
       />
 
       <section id="work-showcase" className="section">

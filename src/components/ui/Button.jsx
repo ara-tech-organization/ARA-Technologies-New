@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
-import { brand } from "../../data/brand";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { brand } from "@/data/brand";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import "./Button.css";
 
 function resolveHref(type) {

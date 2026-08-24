@@ -7,17 +7,17 @@ import "./Contact.css";
 
 export default function Contact() {
   return (
-    <>
+    <div className="live-theme">
       <PageMeta title={contactSeo.title} description={contactSeo.description} canonical={contactSeo.canonical} />
 
       <ContactHero eyebrow="Contact" h1={contactHero.h1} body={contactHero.body} />
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container contact-page__grid">
-          <ContactForm />
           <ContactInfo />
+          <ContactForm />
         </div>
       </section>
-    </>
+    </div>
   );
 }

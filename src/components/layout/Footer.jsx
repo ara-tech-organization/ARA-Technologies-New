@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { footerColumns } from "../../data/nav";
-import { brand } from "../../data/brand";
+import { footerColumns } from "@/data/nav";
+import { brand } from "@/data/brand";
 import { Button } from "../ui/Button";
-import logo from "../../assets/Logo.png";
+import logo from "@/assets/Logo.png";
 import "./Footer.css";
 
 export function Footer() {

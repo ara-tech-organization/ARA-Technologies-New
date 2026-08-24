@@ -1,8 +1,8 @@
 import { Reveal } from "../ui/Reveal";
 import { StatBlock } from "../ui/StatBlock";
-import { accentAt } from "../../lib/accents";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
-import { useInView } from "../../lib/useInView";
+import { accentAt } from "@/lib/accents";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { useInView } from "@/lib/useInView";
 import "./NetworkSpotlight.css";
 
 function Pin() {

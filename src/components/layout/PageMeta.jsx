@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { brand } from "../../data/brand";
+import { brand } from "@/data/brand";
 
 export function PageMeta({ title, description, canonical, schema }) {
   const url = canonical ? `${brand.domain}${canonical}` : brand.domain;

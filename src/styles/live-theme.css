@@ -1,0 +1,383 @@
+/* ---- "Live site" theme ----
+   Re-themes the About / Services / Products / Contact pages to match the
+   colors, type, and component language of the actual production ARA
+   Technologies site (Inter, #d9381e primary, pill buttons, aurora hero
+   backgrounds, icon-chip cards). Scoped entirely under .live-theme so Home,
+   Header, and Footer keep the site's existing red/black editorial look —
+   every rule here only ever targets `.live-theme` or its descendants.
+
+   Mechanism: most components already read color/radius/shadow through the
+   CSS custom properties in tokens.css (--brand-primary, --radius-btn, etc).
+   Redeclaring those properties on `.live-theme` re-themes every descendant
+   automatically via normal CSS inheritance, with zero changes to those
+   components. Only pieces the live site does differently in *structure*
+   (aurora hero backdrops, icon-chip cards, pill nav buttons) get their own
+   utility classes below, used by the rebuilt hero/card components. */
+
+.live-theme {
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-body);
+
+  --brand-primary: #d9381e;
+  --brand-primary-strong: #b02a14;
+  --brand-tint: #fdeae6;
+  --brand-secondary: #0b1020;
+
+  --c-red-50: #fdeae6;
+  --c-red-100: #fdeae6;
+  --c-red-300: #f0a898;
+  --c-red-400: #e2604a;
+  --c-red-500: #d9381e;
+  --c-red-600: #b02a14;
+  --c-red-700: #8a2210;
+  --c-warm-500: #f29a1f;
+  --c-warm-400: #f5ac47;
+
+  --text-primary: #0b1020;
+  --text-muted: #626b7d;
+  --text-on-dark: #ffffff;
+  --text-muted-on-dark: rgba(255, 255, 255, 0.7);
+
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-soft: #f6f7fa;
+  --bg-dark: #0b1020;
+  --bg-dark-2: #0b1020;
+
+  --border-soft: #e3e6ec;
+  --border-on-dark: rgba(255, 255, 255, 0.14);
+  --live-border-strong: #c9ced8;
+
+  --gradient-brand: var(--brand-primary);
+  --gradient-dark: #0b1020;
+
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1rem;
+  --radius-btn: 999px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 1px 2px rgba(11, 16, 32, 0.06);
+  --shadow-lift: 0 20px 50px -30px rgba(11, 16, 32, 0.35);
+  --shadow-dark: 0 24px 48px -20px rgba(11, 16, 32, 0.5);
+
+  --live-aurora-1: #d9381e;
+  --live-aurora-2: #7a3ff2;
+  --live-aurora-3: #12b5a5;
+  --live-aurora-4: #f29a1f;
+
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.live-theme h1,
+.live-theme h2,
+.live-theme h3,
+.live-theme h4 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* ---- Eyebrow: plain uppercase label, no leading rule ---- */
+.live-theme .eyebrow {
+  color: var(--brand-primary);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.live-theme .eyebrow::before {
+  display: none;
+}
+
+/* ---- Buttons: pill shape already follows from --radius-btn above; this
+   adds the shimmer sweep used on primary hero/CTA buttons only. ---- */
+.live-theme .btn--shimmer {
+  overflow: hidden;
+}
+
+.live-theme .btn--shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s var(--ease-out);
+  pointer-events: none;
+}
+
+.live-theme .btn--shimmer:hover::after {
+  transform: translateX(120%);
+}
+
+/* ---- Aurora: blurred, drifting color-field hero backdrop ---- */
+.live-aurora {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.live-aurora > span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  animation: live-aurora-drift ease-in-out infinite alternate;
+}
+
+.live-aurora > span:nth-child(1) {
+  top: -10rem;
+  left: -8rem;
+  width: 32rem;
+  height: 32rem;
+  background: var(--live-aurora-1);
+  animation-duration: 18s;
+}
+
+.live-aurora > span:nth-child(2) {
+  top: 2rem;
+  right: -6rem;
+  width: 26rem;
+  height: 26rem;
+  background: var(--live-aurora-2);
+  animation-duration: 22s;
+  animation-delay: -6s;
+}
+
+.live-aurora > span:nth-child(3) {
+  bottom: -10rem;
+  left: 30%;
+  width: 22rem;
+  height: 22rem;
+  background: var(--live-aurora-3);
+  animation-duration: 20s;
+  animation-delay: -11s;
+}
+
+.live-aurora > span:nth-child(4) {
+  bottom: -6rem;
+  right: 20%;
+  width: 18rem;
+  height: 18rem;
+  background: var(--live-aurora-4);
+  animation-duration: 24s;
+  animation-delay: -3s;
+}
+
+@keyframes live-aurora-drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(4%, 5%) scale(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-aurora > span {
+    animation: none;
+  }
+}
+
+/* ---- Grid-bg: faint dot-grid overlay, fading out from the top edge ---- */
+.live-grid-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.6;
+  background-image:
+    linear-gradient(to right, var(--border-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-soft) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(at 50% 0, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(at 50% 0, #000 30%, transparent 75%);
+}
+
+/* ---- Icon-chip card: the repeating service/product card pattern ---- */
+.live-card-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .live-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .live-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.live-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  box-shadow: none;
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.live-card:hover {
+  border-color: var(--live-border-strong);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
+}
+
+.live-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.live-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  color: #fff;
+  background: linear-gradient(135deg, var(--item-accent, var(--brand-primary)), color-mix(in srgb, var(--item-accent, var(--brand-primary)) 60%, transparent));
+  transition: transform 0.3s var(--ease-out);
+}
+
+.live-card:hover .live-card__icon {
+  transform: scale(1.1);
+}
+
+.live-card__tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: var(--brand-tint);
+  color: var(--brand-primary);
+  white-space: nowrap;
+}
+
+.live-card__title {
+  margin-top: 1.1rem;
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.live-card__subtitle {
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.live-card__body {
+  margin-top: 0.6rem;
+  flex: 1;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.live-card__list {
+  margin-top: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1rem;
+}
+
+.live-card__list li {
+  position: relative;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  padding-left: 0.95rem;
+}
+
+.live-card__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--item-accent, var(--brand-primary));
+}
+
+.live-card__link {
+  position: relative;
+  margin-top: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.live-card__link svg {
+  transition: transform 0.3s var(--ease-out);
+}
+
+.live-card:hover .live-card__link svg {
+  transform: translate(3px, -3px);
+}
+
+/* ---- Section header: eyebrow + heading (+ optional lead), the recurring
+   "Capabilities / Technology That Solves..." block above each content grid. ---- */
+.live-section-head {
+  max-width: 42rem;
+}
+
+.live-section-head .eyebrow {
+  display: block;
+  margin-bottom: 0.9rem;
+}
+
+.live-section-head p.live-lead {
+  margin-top: 0.9rem;
+}
+
+.live-lead {
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* ---- Filter pills (products category filter) ---- */
+.live-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.live-filter-pill {
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: border-color 0.2s var(--ease-out), background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+.live-filter-pill:hover {
+  border-color: var(--live-border-strong);
+}
+
+.live-filter-pill.is-active {
+  border-color: var(--brand-primary);
+  background: var(--brand-tint);
+  color: var(--brand-primary);
+}

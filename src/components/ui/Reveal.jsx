@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 const DIRECTIONS = {
   up: { y: 34, x: 0, scale: 0.95 },

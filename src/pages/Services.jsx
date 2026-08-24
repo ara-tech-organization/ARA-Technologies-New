@@ -4,11 +4,10 @@ import { ServiceIndex } from "../components/sections/ServiceIndex";
 import { FinalCta } from "../components/sections/FinalCta";
 import { servicesSeo, servicesHero, servicesList } from "../data/servicesOverview";
 import { homeFinalCta } from "../data/home";
-import { trustStats } from "../data/brand";
 
 export default function Services() {
   return (
-    <>
+    <div className="live-theme">
       <PageMeta title={servicesSeo.title} description={servicesSeo.description} canonical={servicesSeo.canonical} />
 
       <ServiceHero
@@ -17,8 +16,6 @@ export default function Services() {
         body={servicesHero.body}
         primaryCta={{ label: "Talk to Us", type: "phone" }}
         secondaryCta={{ label: "Chat Now", type: "whatsapp" }}
-        stats={trustStats}
-        badges={["150+ Projects Delivered", "AI-Native Delivery"]}
       />
 
       <section className="section">
@@ -33,6 +30,6 @@ export default function Services() {
         primaryCta={homeFinalCta.primaryCta}
         secondaryCta={homeFinalCta.secondaryCta}
       />
-    </>
+    </div>
   );
 }

@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Button } from "../ui/Button";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
-import landscapeImg from "../../assets/educonnect-hero-tech-landscape.png";
-import dashboardImg from "../../assets/educonnect-hero-dashboard.png";
-import peopleImg from "../../assets/educonnect-hero-people.png";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import landscapeImg from "@/assets/educonnect-hero-tech-landscape.png";
+import dashboardImg from "@/assets/educonnect-hero-dashboard.png";
+import peopleImg from "@/assets/educonnect-hero-people.png";
 import "./EduconnectHero.css";
 
 const EASE = [0.16, 1, 0.3, 1];

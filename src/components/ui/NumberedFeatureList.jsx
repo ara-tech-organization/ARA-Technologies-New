@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Reveal } from "./Reveal";
-import { accentAt } from "../../lib/accents";
+import { accentAt } from "@/lib/accents";
 import "./NumberedFeatureList.css";
 
 export function NumberedFeatureList({ items, columns = 2 }) {

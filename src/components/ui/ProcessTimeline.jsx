@@ -32,12 +32,35 @@ function wavePath(points) {
   return d;
 }
 
-export function ProcessTimeline({ steps }) {
+// Plain variant: a seamless hairline-divider grid of numbered steps (no
+// wave path) — matches the live site's reference layout, used only where
+// explicitly opted into (see Home.jsx) so the wave-timeline stays the
+// default everywhere else (e.g. ServiceDetail).
+function PlainProcessTimeline({ steps }) {
+  return (
+    <ol className="process-plain">
+      {steps.map((step, i) => (
+        <Reveal as="li" key={step.title} delay={i * 0.06} className="process-plain__item">
+          <span className="process-plain__num">{String(i + 1).padStart(2, "0")}</span>
+          <span className="process-plain__rule" aria-hidden="true" />
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+        </Reveal>
+      ))}
+    </ol>
+  );
+}
+
+export function ProcessTimeline({ steps, variant }) {
   const ref = useRef(null);
   const reducedMotion = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
   const reveal = useTransform(scrollYProgress, [0, 1], [0, 100]);
   const maskImage = useMotionTemplate`linear-gradient(90deg, #000 ${reveal}%, transparent ${reveal}%)`;
+
+  if (variant === "plain") {
+    return <PlainProcessTimeline steps={steps} />;
+  }
 
   const points = wavePoints(steps.length);
   const d = wavePath(points);

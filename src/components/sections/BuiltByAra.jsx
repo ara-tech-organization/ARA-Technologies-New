@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import { SectionIntro } from "../ui/SectionIntro";
-import { accentAt } from "../../lib/accents";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
-import { useInView } from "../../lib/useInView";
+import { accentAt } from "@/lib/accents";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
+import { useInView } from "@/lib/useInView";
 import "./BuiltByAra.css";
 
 function Arrow() {

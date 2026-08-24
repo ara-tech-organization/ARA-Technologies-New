@@ -6,19 +6,45 @@ import "./TechStackGrid.css";
 
 const AUTO_ADVANCE_MS = 3200;
 
-export function TechStackGrid({ groups }) {
+// Plain variant: every group is a static, always-visible list (no tabs) —
+// matches the live site's reference layout, used only where explicitly
+// opted into (see Home.jsx) so the interactive tabbed version stays the
+// default everywhere else (e.g. ServiceDetail).
+function PlainTechStackGrid({ groups }) {
+  return (
+    <div className="tech-plain">
+      {groups.map((group) => (
+        <div className="tech-plain__group" key={group.title}>
+          <p className="tech-plain__title">{group.title}</p>
+          <ul className="tech-plain__tags">
+            {group.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function TechStackGrid({ groups, variant }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
-  const group = groups[active];
 
   useEffect(() => {
-    if (reducedMotion || paused) return undefined;
+    if (variant === "plain" || reducedMotion || paused) return undefined;
     const id = setInterval(() => {
       setActive((i) => (i + 1) % groups.length);
     }, AUTO_ADVANCE_MS);
     return () => clearInterval(id);
-  }, [reducedMotion, paused, groups.length]);
+  }, [variant, reducedMotion, paused, groups.length]);
+
+  if (variant === "plain") {
+    return <PlainTechStackGrid groups={groups} />;
+  }
+
+  const group = groups[active];
 
   const tiles = group.items.map((item) => (
     <li key={item} className="tech-tabs__tile">

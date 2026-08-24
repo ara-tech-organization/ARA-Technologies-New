@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Button } from "../ui/Button";
-import { usePrefersReducedMotion } from "../../lib/usePrefersReducedMotion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 import "./PageHero.css";
 
 export function PageHero({ eyebrow, h1, body, primaryCta, secondaryCta, tag, extra }) {

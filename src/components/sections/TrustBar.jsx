@@ -1,6 +1,6 @@
 import { Reveal } from "../ui/Reveal";
 import { Marquee } from "../ui/Marquee";
-import { techPartnerMarquee } from "../../data/brand";
+import { techPartnerMarquee } from "@/data/brand";
 import "./TrustBar.css";
 
 // `overlap` is opt-in (used only right after the homepage's hero) so the
