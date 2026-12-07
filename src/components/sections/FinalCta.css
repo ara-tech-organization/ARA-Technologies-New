@@ -1,102 +1,79 @@
-/* ---- Closing statement band: white/paper base (never dark) with a soft
-   brand-tinted gradient wash and three slow-drifting blurred color orbs
-   (red/violet/blue — the ARA mark's accent trio) for a living background
-   rather than a flat panel. Mirrors the hero's own atmosphere motif so the
-   page opens and closes on the same visual idea, just kept light. ---- */
 .final-cta {
-  background: linear-gradient(160deg, var(--c-red-50) 0%, var(--bg-page) 45%, var(--c-lavender-tint) 100%);
-  overflow: hidden;
-  text-align: left;
+  padding-block: var(--space-xl);
 }
 
-.final-cta__atmosphere {
-  position: absolute;
-  inset: -20%;
-  z-index: 0;
+.final-cta__card {
+  position: relative;
   overflow: hidden;
+  border-radius: 1.5rem;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, var(--brand-primary-strong) 0%, var(--gradient-dark) 55%, var(--gradient-dark) 100%);
+  color: var(--c-white);
+}
+
+.final-cta__glow {
+  position: absolute;
+  z-index: 0;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.45;
   pointer-events: none;
 }
 
-.final-cta__atmosphere,
-.final-cta__atmosphere::before,
-.final-cta__atmosphere::after {
-  background-repeat: no-repeat;
+.final-cta__glow--a {
+  top: -8rem;
+  right: -6rem;
+  background: radial-gradient(circle, var(--brand-primary) 0%, transparent 70%);
 }
 
-.final-cta__atmosphere {
-  background: radial-gradient(32% 46% at 12% 20%, color-mix(in srgb, var(--c-red-400) 20%, transparent) 0%, transparent 70%);
-  filter: blur(20px);
-  animation: final-cta-drift-a 24s ease-in-out infinite;
-}
-
-.final-cta__atmosphere::before,
-.final-cta__atmosphere::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  filter: blur(20px);
-}
-
-.final-cta__atmosphere::before {
-  background: radial-gradient(28% 42% at 88% 24%, color-mix(in srgb, var(--c-violet-400) 22%, transparent) 0%, transparent 72%);
-  animation: final-cta-drift-b 30s ease-in-out infinite;
-}
-
-.final-cta__atmosphere::after {
-  background: radial-gradient(30% 44% at 50% 92%, color-mix(in srgb, var(--c-blue-400) 20%, transparent) 0%, transparent 72%);
-  animation: final-cta-drift-c 20s ease-in-out infinite;
-}
-
-@keyframes final-cta-drift-a {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(3%, 4%) scale(1.12); }
-}
-
-@keyframes final-cta-drift-b {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-4%, 3%) scale(1.1); }
-}
-
-@keyframes final-cta-drift-c {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(2%, -4%) scale(1.08); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .final-cta__atmosphere,
-  .final-cta__atmosphere::before,
-  .final-cta__atmosphere::after {
-    animation: none;
-  }
+.final-cta__glow--b {
+  bottom: -9rem;
+  left: 15%;
+  width: 22rem;
+  height: 22rem;
+  opacity: 0.3;
+  background: radial-gradient(circle, var(--c-red-700, var(--brand-primary-strong)) 0%, transparent 70%);
 }
 
 .final-cta__content {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-sm);
-  max-width: 960px;
-  margin-inline: auto;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2.5rem;
 }
 
-.final-cta__content h2 {
+.final-cta__text {
+  max-width: 640px;
+}
+
+.final-cta__text h2 {
   font-size: var(--fs-h1);
   line-height: var(--lh-tight);
+  color: var(--c-white);
 }
 
-.final-cta__content p {
-  color: var(--text-muted);
+.final-cta__text p {
+  margin-top: var(--space-sm);
+  color: rgba(255, 255, 255, 0.7);
   font-size: var(--fs-lead);
-  max-width: 52ch;
 }
 
 .final-cta__actions {
   display: flex;
   gap: var(--space-sm);
-  margin-top: var(--space-sm);
   flex-wrap: wrap;
-  justify-content: flex-start;
 }
 
+@media (max-width: 700px) {
+  .final-cta__card {
+    padding: 2.25rem 1.5rem;
+  }
+  .final-cta__content {
+    align-items: flex-start;
+  }
+}

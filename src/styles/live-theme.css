@@ -128,6 +128,13 @@
   animation: live-aurora-drift ease-in-out infinite alternate;
 }
 
+/* On a dark background, multiply reads as near-black — screen instead so
+   the color field stays visible against ink. */
+.live-aurora--dark > span {
+  mix-blend-mode: screen;
+  opacity: 0.35;
+}
+
 .live-aurora > span:nth-child(1) {
   top: -10rem;
   left: -8rem;

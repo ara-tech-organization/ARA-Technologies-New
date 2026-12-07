@@ -5,17 +5,22 @@ import "./FinalCta.css";
 export function FinalCta({ heading, body, primaryCta, secondaryCta }) {
   return (
     <section className="section final-cta">
-      <div className="final-cta__atmosphere" aria-hidden="true" />
-      <div className="container final-cta__content">
-        <Reveal as="h2">{heading}</Reveal>
-        {body && (
-          <Reveal as="p" delay={0.08}>
-            {body}
-          </Reveal>
-        )}
-        <Reveal className="final-cta__actions" delay={0.16}>
-          {primaryCta && <Button {...primaryCta} variant="primary" data-cursor="Open" />}
-          {secondaryCta && <Button {...secondaryCta} variant="outline" data-cursor="Chat" />}
+      <div className="container">
+        <Reveal className="final-cta__card">
+          <span className="final-cta__glow final-cta__glow--a" aria-hidden="true" />
+          <span className="final-cta__glow final-cta__glow--b" aria-hidden="true" />
+
+          <div className="final-cta__content">
+            <div className="final-cta__text">
+              <h2>{heading}</h2>
+              {body && <p>{body}</p>}
+            </div>
+
+            <div className="final-cta__actions">
+              {primaryCta && <Button {...primaryCta} variant="light" data-cursor="Open" />}
+              {secondaryCta && <Button {...secondaryCta} variant="primary" className="btn--shimmer" data-cursor="Chat" />}
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

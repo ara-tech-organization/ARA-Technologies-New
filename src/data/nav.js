@@ -14,12 +14,20 @@ export const aboutMenu = [
   { label: "Our Philosophy", to: "/about-us#philosophy" },
 ];
 
-export const aboutPromo = {
-  title: "We Are Problem Solvers, Not Just Developers.",
-  body: "A next-generation IT company in Thanjavur delivering intelligent digital solutions through AI and automation.",
-  label: "About ARA",
-  to: "/about-us",
-};
+export const aboutPromos = [
+  {
+    title: "We Are Problem Solvers, Not Just Developers.",
+    body: "A next-generation IT company in Thanjavur delivering intelligent digital solutions through AI and automation.",
+    label: "About ARA",
+    to: "/about-us",
+  },
+  {
+    title: "See Our Work",
+    body: "150+ projects delivered for clients across Tamil Nadu and beyond.",
+    label: "View projects",
+    to: "/projects",
+  },
+];
 
 export const serviceLinks = [
   { label: "Software Development", to: "/software-development" },

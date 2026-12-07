@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   primaryNav,
   aboutMenu,
-  aboutPromo,
+  aboutPromos,
   servicesMenu,
   servicesPromo,
   productsMenu,
@@ -45,7 +45,11 @@ function AboutPanel() {
           </li>
         ))}
       </ul>
-      <Promo promo={aboutPromo} />
+      <div className="site-header__promo-row">
+        {aboutPromos.map((promo) => (
+          <Promo key={promo.to} promo={promo} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -178,7 +182,9 @@ export function Header() {
                 </NavLink>
 
                 <div className={`site-header__panel ${isOpen ? "is-open" : ""}`}>
-                  <Panel />
+                  <div className="container site-header__panel-inner">
+                    <Panel />
+                  </div>
                 </div>
               </div>
             );
